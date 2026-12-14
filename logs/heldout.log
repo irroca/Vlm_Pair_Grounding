@@ -1,0 +1,16 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.81s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+NVIDIA L40 192 images
+direct 0 384 'left'
+direct 80 384 'left'
+direct 160 384 'left'
+direct 240 384 'left'
+direct 320 384 'right'
+{'generations': 384, 'seconds': 24.65944259101525, 'peak_allocated_gib': 9.91787576675415}
+grounded 0 384 '{\n  "A": [0, 676, 1000, 998],\n  "B": [430, 643, 497, 843],\n  "answer": "left"\n}'
+grounded 80 384 '{\n  "A": [0, 605, 1000, 1000],\n  "B": [0, 172, 1000, 620],\n  "answer": "left"\n}'
+grounded 160 384 '{\n  "A": [297, 79, 366, 310],\n  "B": [376, 512, 469, 638],\n  "answer": "left"\n}'
+grounded 240 384 '{\n  "A": [711, 398, 797, 962],\n  "B": [593, 179, 1000, 1000],\n  "answer": "left"\n}'
+grounded 320 384 '{\n  "A": [765, 463, 1000, 547],\n  "B": [0, 0, 286, 130],\n  "answer": "right"\n}'
+{'generations': 384, 'seconds': 78.79413582198322, 'peak_allocated_gib': 10.119823932647705}
+heldout.direct {'acc': 0.6823, 'pair_acc': 0.3698}
+heldout.grounded {'acc': 0.8359, 'pair_acc': 0.7344, 'geometry': 0.9089, 'geometry_pair': 0.8646, 'both_iou50': 0.6849, 'joint': 0.599, 'geometry_joint': 0.6667, 'grounded_pair': 0.4896, 'consistent_joint': 0.5964, 'geometry_minus_answer': 0.0729}

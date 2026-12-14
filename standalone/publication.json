@@ -1,0 +1,47 @@
+{
+  "README.md": {
+    "original_sha256": "94279f7abd57466a4e3d056d1cb463f0f627b76c41b2e2911cf143708470f391",
+    "sha256": "98535965494b4d9943f4401bec1a96bc6c9d05116f37b3aa006c6a82d0338f45",
+    "size": 15819
+  },
+  "logs/final.sha256": {
+    "original_sha256": "56d1ee2b9a385e2c9812cf4fe5274fbdbb81e03ac3e63f4c4398355aa536d9b1",
+    "sha256": "617d84fc148521c1145433c9f3066a0d98c68410056543b7fea9280061beea09",
+    "size": 5811
+  },
+  "stage2/files.sha256": {
+    "original_sha256": "bf46b682d722f646f123cd77a4399415686510707520a04890ae07c9bb28c926",
+    "sha256": "ddac8f73a07a0cbbded8a6a9e57984014454ca9d781e4f2a2deffe1fe0e146b8",
+    "size": 6774
+  },
+  "stage2/复现指南.md": {
+    "original_sha256": "7b731b940ceb94dfcefaec835fee2b7905ad1c77be483216499ef7a447c7e664",
+    "sha256": "c5b79f105ed07e881b4e9f1487a30e351d2b74e22b34d3c71d9be357b6c4e45b",
+    "size": 5568
+  },
+  "stage3/files.sha256": {
+    "original_sha256": "c633a85ea8850382f4400040c488afc1f94cff171f31c3a57c9d3676c4cab133",
+    "sha256": "4736abe6f7537cb8c178f13bc304196e3a273e09b6c53c0c7d6bcd383f3b8d46",
+    "size": 13217
+  },
+  "stage3/复现指南.md": {
+    "original_sha256": "49d7fcd730b4a9dd850128cf4eee7993ab44c1c91556b80559137503e06a1d10",
+    "sha256": "70ae7c7d3ffbadc41dfd3cda62179582b3e9c8cb31a916e9d063b7f02fac5d75",
+    "size": 6804
+  },
+  "stage4/files.sha256": {
+    "original_sha256": "ae5d0ddf39ce4b02ad806e7d6558bdf01a9ade4de3c983eff655c0a5471e80ff",
+    "sha256": "7067d3147d53e76bcea0e81d68aba1cc886a5b0e9c4d413a33055d8fa0577c9b",
+    "size": 71631
+  },
+  "stage4/复现指南.md": {
+    "original_sha256": "5b07d667354140962f48d0b9b793eda4380c020764e7bbd70393a8ed7bf9de60",
+    "sha256": "e59f9f66f5e87e70143ea58d536c779d261042218576e457d9c316c9f98b4f61",
+    "size": 7749
+  },
+  "复现指南.md": {
+    "original_sha256": "017d0731766166b4f3102619425f21869d6718154f05e9e940feb6fec7e58378",
+    "sha256": "e96bd493c5342144328ed8a950d9374a8dbcd20d8b99c49f7985ce690ca7ec8c",
+    "size": 10099
+  }
+}

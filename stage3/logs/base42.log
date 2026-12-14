@@ -1,0 +1,12 @@
+starting free parent-s42 on GPU 0
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:06<00:06,  6.35s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  4.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:10<00:00,  5.13s/it]
+NVIDIA L40 256 images
+grounded 0 512 '{"A": [384, 466, 487, 705], "B": [0, 783, 640, 950], "answer": "right"}'
+grounded 80 512 '{"A": [142, 197, 720, 989], "B": [406, 505, 577, 600], "answer": "left"}'
+grounded 160 512 '{"A": [597, 427, 740, 723], "B": [440, 280, 690, 355], "answer": "right"}'
+grounded 240 512 '{"A": [95, 475, 334, 787], "B": [100, 240, 420, 989], "answer": "right"}'
+grounded 320 512 '{"A": [605, 630, 676, 707], "B": [716, 323, 759, 400], "answer": "left"}'
+grounded 400 512 '{"A": [382, 174, 542, 324], "B": [202, 324, 667, 900], "answer": "right"}'
+grounded 480 512 '{"A": [394, 277, 543, 572], "B": [0, 562, 1000, 1000], "answer": "right"}'
+{'generations': 512, 'seconds': 99.85023508686572, 'peak_allocated_gib': 10.134576320648193}
+done free parent-s42

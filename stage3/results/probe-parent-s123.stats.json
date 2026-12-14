@@ -1,0 +1,9 @@
+{
+  "name": "parent-s123",
+  "seconds": 422.87343336315826,
+  "batch": 16,
+  "records": 2048,
+  "peak_allocated_gib": 9.355072021484375,
+  "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13",
+  "adapter_sha": "54d2f0a6c7d59966fada9fb69f96e58387b9fd2fb6060e6a943bb8dd881cf809"
+}

@@ -1,0 +1,53 @@
+{
+  "source": "COCO val2017",
+  "seed": 20261212,
+  "original_images": 1880,
+  "original_sha256": {
+    "train": "1ff54e3723bf3702901d55608e73f9aefc785a6505237911e4727f430fc67449",
+    "val": "d24e9317ba7c5453bf7cb72e103f1d76a830da3fbb5109278115809902f87e65",
+    "testA": "eb57acf94a522d026800e658c1d90a400989339a82c973ad4f1152fa259eb125",
+    "testB": "2f18a8b3b0a95870ac8e12d1daf3fb7ffd80272acc4fc626fbcdcc189bfed1e9",
+    "holdout": "ce7fe75be5d0166d867baeefe187a67b6cc38ab649f5d4490dad2896871c1417",
+    "stage3_train": "daa86093c04561bd9b821ad0707d749eeb7b5a6b8cc7b4ecc9e423bec8c29057",
+    "stage3_test": "564df04ae9be14aa0678588216efe4e777ea1509565165346e68940ceb873769",
+    "stage3_confirm": "8ee2520e92742d06366825f36d6be83685ddeeb7627f79fac8735fe17131191e"
+  },
+  "annotations_sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+  "val_zip_sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05",
+  "pools_sha256": "54808bed7e4b1b0e8b79b66d5dcb4cc427d952a8cea12bdb35a84a53be8a5e92",
+  "excluded_original_pool_ids": 5607,
+  "pool_images": 5000,
+  "eligible": {
+    "near": 944,
+    "far": 1090
+  },
+  "stage3_prefix_per_group": 256,
+  "available": {
+    "near": 688,
+    "far": 834
+  },
+  "skipped": [],
+  "remaining": {
+    "near": 368,
+    "far": 514
+  },
+  "selection": "For each gap group take the next 192 for test and 128 for confirm, then interleave near and far.",
+  "rgb": "Minimum SHA-256 over both orientations, each including dimensions and RGB bytes.",
+  "unique_counts_including_original": {
+    "id": 2520,
+    "sha256": 2520,
+    "rgb": 2520
+  },
+  "splits": {
+    "test": {
+      "images": 384,
+      "selected_per_group": 192
+    },
+    "confirm": {
+      "images": 256,
+      "selected_per_group": 128
+    }
+  },
+  "test_sha256": "82294091e35f79ad6427a52ac5610f293c95c4e66427c807f88a4b1d627ce304",
+  "confirm_sha256": "20e64eb659bd2c8adf15a70f43247d7f87a12ccd5effb49783802df4cd15a977"
+}

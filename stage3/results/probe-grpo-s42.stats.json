@@ -1,0 +1,9 @@
+{
+  "name": "grpo-s42",
+  "seconds": 355.4173587630503,
+  "batch": 16,
+  "records": 2048,
+  "peak_allocated_gib": 9.355072021484375,
+  "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392",
+  "adapter_sha": "185ec62a98706df130dfb913ec347a328d2fde2434dd91d7d2f3f2c5142a53a6"
+}

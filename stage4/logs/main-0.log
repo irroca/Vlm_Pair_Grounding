@@ -1,0 +1,74 @@
+Sun Dec 13 04:49:05 UTC 2026 GPU 0 starting crop/hold 42
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.42s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.11s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.15s/it]
+hold 0 560 {'id': 230236, 'flip': False, 'role': 'a', 'crop': [0, 0, 478, 640], 'local_raw': '[158, 466, 645, 895]', 'tokens': 144}
+hold 32 560 {'id': 326092, 'flip': False, 'role': 'b', 'crop': [0, 0, 480, 640], 'local_raw': '[407, 522, 837, 877]', 'tokens': 144}
+hold 64 560 {'id': 414881, 'flip': False, 'role': 'a', 'crop': [81, 0, 628, 442], 'local_raw': '[730, 556, 867, 968]', 'tokens': 144}
+hold 96 560 {'id': 208612, 'flip': False, 'role': 'b', 'crop': [220, 4, 412, 196], 'local_raw': '[385, 368, 620, 640]', 'tokens': 144}
+hold 128 560 {'id': 524710, 'flip': False, 'role': 'b', 'crop': [0, 0, 612, 612], 'local_raw': '[120, 30, 478, 133]', 'tokens': 144}
+hold 160 560 {'id': 546301, 'flip': False, 'role': 'a', 'crop': [73, 0, 421, 348], 'local_raw': '[338, 266, 654, 414]', 'tokens': 144}
+hold 192 560 {'id': 157714, 'flip': False, 'role': 'b', 'crop': [0, 0, 195, 195], 'local_raw': '[16, 12, 280, 325]', 'tokens': 144}
+hold 224 560 {'id': 30274, 'flip': False, 'role': 'a', 'crop': [0, 0, 432, 640], 'local_raw': '[343, 399, 601, 956]', 'tokens': 144}
+hold 256 560 {'id': 561624, 'flip': False, 'role': 'b', 'crop': [343, 198, 535, 390], 'local_raw': '[362, 425, 625, 578]', 'tokens': 144}
+hold 288 560 {'id': 461099, 'flip': False, 'role': 'a', 'crop': [0, 94, 204, 298], 'local_raw': '[30, 343, 363, 640]', 'tokens': 144}
+hold 320 560 {'id': 396380, 'flip': False, 'role': 'b', 'crop': [0, 0, 640, 480], 'local_raw': '[64, 474, 466, 698]', 'tokens': 144}
+hold 352 560 {'id': 498702, 'flip': False, 'role': 'a', 'crop': [132, 103, 324, 295], 'local_raw': '[356, 395, 653, 607]', 'tokens': 144}
+hold 384 560 {'id': 139429, 'flip': False, 'role': 'a', 'crop': [93, 48, 525, 480], 'local_raw': '[337, 732, 657, 930]', 'tokens': 144}
+hold 416 560 {'id': 429437, 'flip': False, 'role': 'a', 'crop': [0, 27, 400, 427], 'local_raw': '[280, 498, 607, 556]', 'tokens': 144}
+hold 448 560 {'id': 7944, 'flip': False, 'role': 'b', 'crop': [0, 0, 640, 411], 'local_raw': '[772, 414, 855, 962]', 'tokens': 144}
+hold 480 560 {'id': 481530, 'flip': False, 'role': 'b', 'crop': [0, 0, 480, 640], 'local_raw': '[20, 558, 816, 989]', 'tokens': 144}
+hold 512 560 {'id': 58677, 'flip': False, 'role': 'b', 'crop': [218, 111, 478, 371], 'local_raw': '[488, 300, 552, 670]', 'tokens': 144}
+hold 544 560 {'id': 352821, 'flip': False, 'role': 'a', 'crop': [0, 288, 192, 480], 'local_raw': '[38, 656, 343, 780]', 'tokens': 144}
+hold {'seconds': 33.15729205682874, 'peak_allocated_gib': 9.800495624542236, 'rows': 560}
+Sun Dec 13 04:49:48 UTC 2026 done crop/hold 42
+Sun Dec 13 04:49:48 UTC 2026 GPU 0 starting high/test 42
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+test 0 768
+test 16 768
+test 32 768
+test 48 768
+test 64 768
+test 80 768
+test 96 768
+test 112 768
+test 128 768
+test 144 768
+test 160 768
+test 176 768
+test 192 768
+test 208 768
+test 224 768
+test 240 768
+test 256 768
+test 272 768
+test 288 768
+test 304 768
+test 320 768
+test 336 768
+test 352 768
+test 368 768
+test 384 768
+test 400 768
+test 416 768
+test 432 768
+test 448 768
+test 464 768
+test 480 768
+test 496 768
+test 512 768
+test 528 768
+test 544 768
+test 560 768
+test 576 768
+test 592 768
+test 608 768
+test 624 768
+test 640 768
+test 656 768
+test 672 768
+test 688 768
+test 704 768
+test 720 768
+test 736 768
+test 752 768
+{'seconds': 175.6101052048616, 'peak_allocated_gib': 10.528953075408936, 'rows': 768}
+Sun Dec 13 04:52:52 UTC 2026 done high/test 42

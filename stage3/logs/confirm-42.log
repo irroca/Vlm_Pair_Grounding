@@ -1,0 +1,41 @@
+stage3/runs/clean-s123/adapter/adapter_model.safetensors: OK
+stage3/runs/clean-s42/adapter/adapter_model.safetensors: OK
+stage3/runs/grpo-s123/adapter/adapter_model.safetensors: OK
+stage3/runs/grpo-s42/adapter/adapter_model.safetensors: OK
+stage3/runs/mixed-s123/adapter/adapter_model.safetensors: OK
+stage3/runs/mixed-s42/adapter/adapter_model.safetensors: OK
+stage3/confirm.py: OK
+stage3/confirm.sh: OK
+stage3/confirm/plan.md: OK
+stage3/confirm/test.jsonl: OK
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.17s/it]
+NVIDIA L40 256 images
+grounded 0 512 '{"A": [0, 160, 1000, 989], "B": [392, 180, 533, 303], "answer": "right"}'
+grounded 80 512 '{"A": [333, 10, 884, 844], "B": [457, 0, 950, 294], "answer": "left"}'
+grounded 160 512 '{"A": [296, 262, 392, 530], "B": [329, 472, 424, 550], "answer": "left"}'
+grounded 240 512 '{"A": [192, 264, 786, 989], "B": [0, 170, 795, 944], "answer": "right"}'
+grounded 320 512 '{"A": [534, 82, 607, 282], "B": [292, 245, 709, 989], "answer": "right"}'
+grounded 400 512 '{"A": [708, 687, 867, 867], "B": [645, 395, 875, 585], "answer": "right"}'
+grounded 480 512 '{"A": [0, 117, 835, 745], "B": [119, 105, 887, 874], "answer": "left"}'
+{'generations': 512, 'seconds': 242.44090991374105, 'peak_allocated_gib': 10.145083904266357}
+stage3/runs/clean-s123/adapter/adapter_model.safetensors: OK
+stage3/runs/clean-s42/adapter/adapter_model.safetensors: OK
+stage3/runs/grpo-s123/adapter/adapter_model.safetensors: OK
+stage3/runs/grpo-s42/adapter/adapter_model.safetensors: OK
+stage3/runs/mixed-s123/adapter/adapter_model.safetensors: OK
+stage3/runs/mixed-s42/adapter/adapter_model.safetensors: OK
+stage3/confirm.py: OK
+stage3/confirm.sh: OK
+stage3/confirm/plan.md: OK
+stage3/confirm/test.jsonl: OK
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+NVIDIA L40 256 images
+grounded 0 512 '{"A": [0, 160, 1000, 989], "B": [391, 180, 534, 303], "answer": "right"}'
+grounded 80 512 '{"A": [333, 10, 884, 843], "B": [455, 0, 950, 296], "answer": "left"}'
+grounded 160 512 '{"A": [295, 262, 392, 530], "B": [328, 473, 424, 550], "answer": "left"}'
+grounded 240 512 '{"A": [192, 265, 786, 1000], "B": [0, 169, 796, 944], "answer": "right"}'
+grounded 320 512 '{"A": [534, 82, 607, 282], "B": [292, 245, 709, 989], "answer": "right"}'
+grounded 400 512 '{"A": [708, 689, 867, 867], "B": [645, 397, 875, 587], "answer": "right"}'
+grounded 480 512 '{"A": [0, 116, 835, 748], "B": [119, 105, 887, 874], "answer": "left"}'
+{'generations': 512, 'seconds': 226.25326294917613, 'peak_allocated_gib': 10.145083904266357}
+Done

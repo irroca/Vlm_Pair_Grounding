@@ -1,0 +1,34 @@
+starting probe mixed-s123 on GPU 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.11s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.16s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.16s/it]
+mixed-s123 0 2048 5.0
+mixed-s123 160 2048 45.8
+mixed-s123 320 2048 87.7
+mixed-s123 480 2048 134.9
+mixed-s123 640 2048 174.2
+mixed-s123 800 2048 217.7
+mixed-s123 960 2048 252.2
+mixed-s123 1120 2048 281.9
+mixed-s123 1280 2048 310.6
+mixed-s123 1440 2048 337.7
+mixed-s123 1600 2048 363.2
+mixed-s123 1760 2048 391.1
+mixed-s123 1920 2048 419.3
+{"name": "mixed-s123", "seconds": 439.09000470116735, "batch": 16, "records": 2048, "peak_allocated_gib": 9.355072021484375, "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13", "adapter_sha": "070fd3fa662914d0f51128ae8c152ca3283941648b05d1bdbcbfc006168c9fa1"}
+done probe mixed-s123
+starting probe grpo-s123 on GPU 1
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.88s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.91s/it]
+grpo-s123 0 2048 3.6
+grpo-s123 160 2048 31.9
+grpo-s123 320 2048 58.8
+grpo-s123 480 2048 87.4
+grpo-s123 640 2048 114.7
+grpo-s123 800 2048 142.6
+grpo-s123 960 2048 168.4
+grpo-s123 1120 2048 197.4
+grpo-s123 1280 2048 224.8
+grpo-s123 1440 2048 252.3
+grpo-s123 1600 2048 278.1
+grpo-s123 1760 2048 306.5
+grpo-s123 1920 2048 335.6
+{"name": "grpo-s123", "seconds": 354.7385263987817, "batch": 16, "records": 2048, "peak_allocated_gib": 9.355072021484375, "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13", "adapter_sha": "6990fe97c35c326ca5fbb1ebb4385e29bc23f695a9b7af1c8b5eeffa22d82017"}
+done probe grpo-s123

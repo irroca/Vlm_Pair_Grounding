@@ -1,0 +1,35 @@
+Verified 5 frozen files
+Verified 960 old + 280 new distinct IDs and manifest hashes, near/far 140 each
+RGB/mirror uniqueness recorded in the source audit, not recomputed from pixels
+Category pairs in new holdout (unordered): 193 on 280 images
+  initial SFT            45 shared pairs,  99 matching holdout images
+  stage 2 SFT            76 shared pairs, 139 matching holdout images
+  both SFT stages        95 shared pairs, 164 matching holdout images
+  all train incl. GRPO   97 shared pairs, 168 matching holdout images
+  development            65 shared pairs, 133 matching holdout images
+  previous holdout       59 shared pairs, 121 matching holdout images
+  all previous          118 shared pairs, 197 matching holdout images
+Seed 42 reconstructed order SHA-256 2214e8d28026f28492faa7a84e7721287d9fbb0ea81fca561acd906ea462c55c
+w1-s42: 176 steps, 36627 valid tokens, direction weight share 1.92%
+w16-s42: 176 steps, 36627 valid tokens, direction weight share 23.87%
+Seed 123 reconstructed order SHA-256 63c468b0be67726f5102881eb8e3966c5227c7bbbbe58fc0a07c675719fbe18f
+w1-s123: 176 steps, 36627 valid tokens, direction weight share 1.92%
+w16-s123: 176 steps, 36627 valid tokens, direction weight share 23.87%
+Matched SFT initialization, settings, token counts and four distinct logged adapter hashes
+All four adapter fingerprints match the training records
+dev predictions rescored and intervals checked
+dev 42 both geometries wrong 41 correct answers w1 and w16 [3, 3]
+dev 123 both geometries wrong 41 correct answers w1 and w16 [4, 3]
+hold predictions rescored and intervals checked
+hold 42 both geometries wrong 34 correct answers w1 and w16 [3, 3]
+hold 123 both geometries wrong 36 correct answers w1 and w16 [5, 4]
+Probe identities, prefixes and aggregate metrics checked
+w1-s42 BLINK direct / blind 109 64
+w1-s123 BLINK direct / blind 109 64
+w16-s42 BLINK direct / blind 108 64
+w16-s123 BLINK direct / blind 106 64
+low batch size sensitivity, answer / budget changes 0 0
+mid batch size sensitivity, answer / budget changes 2 0
+high batch size sensitivity, answer / budget changes 1 0
+route batch size sensitivity, answer / budget changes 1 1
+All 224 live requests checked, including rerun decisions, token costs and latency

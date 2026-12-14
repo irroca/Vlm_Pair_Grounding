@@ -1,0 +1,495 @@
+{
+  "resampling": "5000 bootstrap draws stratified by gap, paired by image, seed 42",
+  "all": {
+    "images": 192,
+    "metrics": {
+      "heldout.direct": {
+        "n": 384,
+        "n_correct": 262,
+        "pairs_correct": 71,
+        "n_answer_parsed": 384,
+        "n_strict": 384,
+        "n_original_correct": 134,
+        "n_mirror_correct": 128,
+        "n_answer_left": 312,
+        "n_changed": 72,
+        "tokens_mean": 277.2708333333333,
+        "acc": {
+          "mean": 0.6822916666666666,
+          "ci95": [
+            0.6510416666666666,
+            0.7135416666666666
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.3697916666666667,
+          "ci95": [
+            0.3125,
+            0.4322916666666667
+          ]
+        }
+      },
+      "heldout.grounded": {
+        "n": 384,
+        "n_correct": 321,
+        "pairs_correct": 141,
+        "n_answer_parsed": 384,
+        "n_strict": 342,
+        "n_original_correct": 161,
+        "n_mirror_correct": 160,
+        "n_answer_left": 225,
+        "n_changed": 153,
+        "tokens_mean": 277.2708333333333,
+        "n_joint": 230,
+        "n_both_iou50": 263,
+        "n_correct_weak_box": 91,
+        "n_aligned_wrong_answer": 33,
+        "n_geom_correct": 349,
+        "n_geom_valid": 382,
+        "n_inconsistent": 48,
+        "n_fixed_by_geometry": 38,
+        "n_lost_by_geometry": 10,
+        "n_aligned_fixed": 27,
+        "n_aligned_lost": 1,
+        "mean_min_iou": 0.6009571604166325,
+        "acc": {
+          "mean": 0.8359375,
+          "ci95": [
+            0.796875,
+            0.8723958333333334
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.734375,
+          "ci95": [
+            0.6770833333333334,
+            0.7916666666666666
+          ]
+        },
+        "strict_acc": {
+          "mean": 0.734375,
+          "ci95": [
+            0.6848958333333334,
+            0.7786458333333334
+          ]
+        },
+        "strict_joint": {
+          "mean": 0.515625,
+          "ci95": [
+            0.4557291666666667,
+            0.5755208333333334
+          ]
+        },
+        "geometry": {
+          "mean": 0.9088541666666666,
+          "ci95": [
+            0.8723958333333334,
+            0.9401041666666666
+          ]
+        },
+        "geometry_pair": {
+          "mean": 0.8645833333333334,
+          "ci95": [
+            0.8177083333333334,
+            0.90625
+          ]
+        },
+        "both_iou50": {
+          "mean": 0.6848958333333334,
+          "ci95": [
+            0.625,
+            0.7447916666666666
+          ]
+        },
+        "joint": {
+          "mean": 0.5989583333333334,
+          "ci95": [
+            0.5390625,
+            0.65625
+          ]
+        },
+        "geometry_joint": {
+          "mean": 0.6666666666666666,
+          "ci95": [
+            0.6041666666666666,
+            0.7265625
+          ]
+        },
+        "grounded_pair": {
+          "mean": 0.4895833333333333,
+          "ci95": [
+            0.421875,
+            0.5572916666666666
+          ]
+        },
+        "consistent_joint": {
+          "mean": 0.5963541666666666,
+          "ci95": [
+            0.5364583333333334,
+            0.65625
+          ]
+        },
+        "geometry_minus_answer": {
+          "mean": 0.07291666666666667,
+          "ci95": [
+            0.036458333333333336,
+            0.109375
+          ]
+        }
+      }
+    },
+    "differences": {
+      "heldout.grounded minus direct": {
+        "acc": {
+          "mean": 0.15364583333333334,
+          "ci95": [
+            0.11458333333333333,
+            0.1953125
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.3645833333333333,
+          "ci95": [
+            0.296875,
+            0.4322916666666667
+          ]
+        }
+      },
+      "heldout.grounded geometry minus direct": {
+        "mean": 0.2265625,
+        "ci95": [
+          0.18489583333333334,
+          0.2682291666666667
+        ]
+      }
+    }
+  },
+  "near": {
+    "images": 96,
+    "metrics": {
+      "heldout.direct": {
+        "n": 192,
+        "n_correct": 109,
+        "pairs_correct": 14,
+        "n_answer_parsed": 192,
+        "n_strict": 192,
+        "n_original_correct": 58,
+        "n_mirror_correct": 51,
+        "n_answer_left": 177,
+        "n_changed": 15,
+        "tokens_mean": 276.1666666666667,
+        "acc": {
+          "mean": 0.5677083333333334,
+          "ci95": [
+            0.53125,
+            0.6041666666666666
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.14583333333333334,
+          "ci95": [
+            0.08333333333333333,
+            0.21875
+          ]
+        }
+      },
+      "heldout.grounded": {
+        "n": 192,
+        "n_correct": 137,
+        "pairs_correct": 53,
+        "n_answer_parsed": 192,
+        "n_strict": 167,
+        "n_original_correct": 71,
+        "n_mirror_correct": 66,
+        "n_answer_left": 121,
+        "n_changed": 65,
+        "tokens_mean": 276.1666666666667,
+        "n_joint": 104,
+        "n_both_iou50": 133,
+        "n_correct_weak_box": 33,
+        "n_aligned_wrong_answer": 29,
+        "n_geom_correct": 162,
+        "n_geom_valid": 190,
+        "n_inconsistent": 41,
+        "n_fixed_by_geometry": 33,
+        "n_lost_by_geometry": 8,
+        "n_aligned_fixed": 23,
+        "n_aligned_lost": 1,
+        "mean_min_iou": 0.596273063011715,
+        "acc": {
+          "mean": 0.7135416666666666,
+          "ci95": [
+            0.640625,
+            0.78125
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.5520833333333334,
+          "ci95": [
+            0.4479166666666667,
+            0.6458333333333334
+          ]
+        },
+        "strict_acc": {
+          "mean": 0.59375,
+          "ci95": [
+            0.515625,
+            0.6666666666666666
+          ]
+        },
+        "strict_joint": {
+          "mean": 0.4375,
+          "ci95": [
+            0.3541666666666667,
+            0.5157552083333314
+          ]
+        },
+        "geometry": {
+          "mean": 0.84375,
+          "ci95": [
+            0.78125,
+            0.9010416666666666
+          ]
+        },
+        "geometry_pair": {
+          "mean": 0.7708333333333334,
+          "ci95": [
+            0.6875,
+            0.8541666666666666
+          ]
+        },
+        "both_iou50": {
+          "mean": 0.6927083333333334,
+          "ci95": [
+            0.6041666666666666,
+            0.7760416666666666
+          ]
+        },
+        "joint": {
+          "mean": 0.5416666666666666,
+          "ci95": [
+            0.453125,
+            0.625
+          ]
+        },
+        "geometry_joint": {
+          "mean": 0.65625,
+          "ci95": [
+            0.5677083333333334,
+            0.7395833333333334
+          ]
+        },
+        "grounded_pair": {
+          "mean": 0.3854166666666667,
+          "ci95": [
+            0.2916666666666667,
+            0.4895833333333333
+          ]
+        },
+        "consistent_joint": {
+          "mean": 0.5364583333333334,
+          "ci95": [
+            0.453125,
+            0.6197916666666666
+          ]
+        },
+        "geometry_minus_answer": {
+          "mean": 0.13020833333333334,
+          "ci95": [
+            0.0625,
+            0.19791666666666666
+          ]
+        }
+      }
+    },
+    "differences": {
+      "heldout.grounded minus direct": {
+        "acc": {
+          "mean": 0.14583333333333334,
+          "ci95": [
+            0.078125,
+            0.20833333333333334
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.40625,
+          "ci95": [
+            0.3125,
+            0.5
+          ]
+        }
+      },
+      "heldout.grounded geometry minus direct": {
+        "mean": 0.2760416666666667,
+        "ci95": [
+          0.20833333333333334,
+          0.3385416666666667
+        ]
+      }
+    }
+  },
+  "far": {
+    "images": 96,
+    "metrics": {
+      "heldout.direct": {
+        "n": 192,
+        "n_correct": 153,
+        "pairs_correct": 57,
+        "n_answer_parsed": 192,
+        "n_strict": 192,
+        "n_original_correct": 76,
+        "n_mirror_correct": 77,
+        "n_answer_left": 135,
+        "n_changed": 57,
+        "tokens_mean": 278.375,
+        "acc": {
+          "mean": 0.796875,
+          "ci95": [
+            0.7447916666666666,
+            0.8489583333333334
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.59375,
+          "ci95": [
+            0.4895833333333333,
+            0.6979166666666666
+          ]
+        }
+      },
+      "heldout.grounded": {
+        "n": 192,
+        "n_correct": 184,
+        "pairs_correct": 88,
+        "n_answer_parsed": 192,
+        "n_strict": 175,
+        "n_original_correct": 90,
+        "n_mirror_correct": 94,
+        "n_answer_left": 104,
+        "n_changed": 88,
+        "tokens_mean": 278.375,
+        "n_joint": 126,
+        "n_both_iou50": 130,
+        "n_correct_weak_box": 58,
+        "n_aligned_wrong_answer": 4,
+        "n_geom_correct": 187,
+        "n_geom_valid": 192,
+        "n_inconsistent": 7,
+        "n_fixed_by_geometry": 5,
+        "n_lost_by_geometry": 2,
+        "n_aligned_fixed": 4,
+        "n_aligned_lost": 0,
+        "mean_min_iou": 0.60564125782155,
+        "acc": {
+          "mean": 0.9583333333333334,
+          "ci95": [
+            0.9270833333333334,
+            0.984375
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.9166666666666666,
+          "ci95": [
+            0.8541666666666666,
+            0.96875
+          ]
+        },
+        "strict_acc": {
+          "mean": 0.875,
+          "ci95": [
+            0.8125,
+            0.9270833333333334
+          ]
+        },
+        "strict_joint": {
+          "mean": 0.59375,
+          "ci95": [
+            0.5,
+            0.6875
+          ]
+        },
+        "geometry": {
+          "mean": 0.9739583333333334,
+          "ci95": [
+            0.9427083333333334,
+            0.9947916666666666
+          ]
+        },
+        "geometry_pair": {
+          "mean": 0.9583333333333334,
+          "ci95": [
+            0.9166666666666666,
+            0.9895833333333334
+          ]
+        },
+        "both_iou50": {
+          "mean": 0.6770833333333334,
+          "ci95": [
+            0.5885416666666666,
+            0.765625
+          ]
+        },
+        "joint": {
+          "mean": 0.65625,
+          "ci95": [
+            0.5625,
+            0.7447916666666666
+          ]
+        },
+        "geometry_joint": {
+          "mean": 0.6770833333333334,
+          "ci95": [
+            0.5885416666666666,
+            0.765625
+          ]
+        },
+        "grounded_pair": {
+          "mean": 0.59375,
+          "ci95": [
+            0.4895833333333333,
+            0.6875
+          ]
+        },
+        "consistent_joint": {
+          "mean": 0.65625,
+          "ci95": [
+            0.5625,
+            0.7447916666666666
+          ]
+        },
+        "geometry_minus_answer": {
+          "mean": 0.015625,
+          "ci95": [
+            -0.010416666666666666,
+            0.041666666666666664
+          ]
+        }
+      }
+    },
+    "differences": {
+      "heldout.grounded minus direct": {
+        "acc": {
+          "mean": 0.16145833333333334,
+          "ci95": [
+            0.11458333333333333,
+            0.20833333333333334
+          ]
+        },
+        "pair_acc": {
+          "mean": 0.3229166666666667,
+          "ci95": [
+            0.22916666666666666,
+            0.4166666666666667
+          ]
+        }
+      },
+      "heldout.grounded geometry minus direct": {
+        "mean": 0.17708333333333334,
+        "ci95": [
+          0.125,
+          0.22916666666666666
+        ]
+      }
+    }
+  }
+}

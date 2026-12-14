@@ -1,0 +1,20 @@
+Sun Dec 13 04:47:57 UTC 2026 GPU 0 starting crop/fit 42
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.33s/it]
+fit 0 512 {'id': 314237, 'flip': False, 'role': 'b', 'crop': [0, 0, 640, 640], 'local_raw': '[67, 0, 846, 296]', 'tokens': 144}
+fit 32 512 {'id': 580374, 'flip': False, 'role': 'a', 'crop': [0, 125, 302, 427], 'local_raw': '[363, 384, 530, 725]', 'tokens': 144}
+fit 64 512 {'id': 86750, 'flip': False, 'role': 'a', 'crop': [0, 288, 192, 480], 'local_raw': '[710, 606, 997, 729]', 'tokens': 144}
+fit 96 512 {'id': 297171, 'flip': False, 'role': 'a', 'crop': [107, 236, 328, 457], 'local_raw': '[359, 338, 606, 656]', 'tokens': 144}
+fit 128 512 {'id': 515401, 'flip': False, 'role': 'a', 'crop': [0, 0, 630, 480], 'local_raw': '[320, 218, 556, 657]', 'tokens': 144}
+fit 160 512 {'id': 271447, 'flip': False, 'role': 'a', 'crop': [281, 119, 548, 386], 'local_raw': '[450, 328, 600, 670]', 'tokens': 144}
+fit 192 512 {'id': 313434, 'flip': False, 'role': 'b', 'crop': [43, 231, 239, 427], 'local_raw': '[380, 650, 500, 710]', 'tokens': 144}
+fit 224 512 {'id': 241208, 'flip': False, 'role': 'b', 'crop': [214, 196, 406, 388], 'local_raw': '[412, 116, 606, 320]', 'tokens': 144}
+fit 256 512 {'id': 417220, 'flip': False, 'role': 'a', 'crop': [447, 66, 639, 258], 'local_raw': '[595, 309, 840, 420]', 'tokens': 144}
+fit 288 512 {'id': 490712, 'flip': False, 'role': 'b', 'crop': [0, 232, 192, 424], 'local_raw': '[0, 700, 250, 900]', 'tokens': 144}
+fit 320 512 {'id': 103223, 'flip': False, 'role': 'a', 'crop': [0, 0, 613, 640], 'local_raw': '[238, 892, 625, 1000]', 'tokens': 144}
+fit 352 512 {'id': 227178, 'flip': False, 'role': 'a', 'crop': [50, 84, 264, 298], 'local_raw': '[373, 340, 630, 656]', 'tokens': 144}
+fit 384 512 {'id': 473261, 'flip': False, 'role': 'b', 'crop': [376, 264, 592, 480], 'local_raw': '[345, 872, 672, 988]', 'tokens': 144}
+fit 416 512 {'id': 478712, 'flip': False, 'role': 'b', 'crop': [184, 108, 556, 480], 'local_raw': '[430, 595, 567, 925]', 'tokens': 144}
+fit 448 512 {'id': 81283, 'flip': False, 'role': 'b', 'crop': [0, 0, 640, 480], 'local_raw': '[208, 0, 840, 365]', 'tokens': 144}
+fit 480 512 {'id': 560576, 'flip': False, 'role': 'a', 'crop': [438, 57, 640, 259], 'local_raw': '[585, 380, 900, 675]', 'tokens': 144}
+fit {'seconds': 30.52406168775633, 'peak_allocated_gib': 9.800495624542236, 'rows': 512}
+Sun Dec 13 04:48:38 UTC 2026 done crop/fit 42

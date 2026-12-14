@@ -1,0 +1,15 @@
+verified model-00002-of-00002.safetensors
+curl: (28) Operation timed out after 149060 milliseconds with 11598535 out of 16777216 bytes received
+curl: (28) Operation timed out after 149558 milliseconds with 16677575 out of 16777216 bytes received
+curl: (28) Operation timed out after 149469 milliseconds with 14383814 out of 16777216 bytes received
+curl: (28) Operation timed out after 149453 milliseconds with 13236933 out of 16777216 bytes received
+curl: (28) Operation timed out after 149396 milliseconds with 12794564 out of 16777216 bytes received
+curl: (28) Operation timed out after 149203 milliseconds with 14138053 out of 16777216 bytes received
+curl: (28) Operation timed out after 148964 milliseconds with 15973061 out of 16777216 bytes received
+curl: (28) Operation timed out after 148489 milliseconds with 13482693 out of 16777216 bytes received
+curl: (28) Operation timed out after 149588 milliseconds with 13810373 out of 16777216 bytes received
+curl: (28) Operation timed out after 149447 milliseconds with 13712071 out of 16777216 bytes received
+curl: (28) Operation timed out after 149768 milliseconds with 14777029 out of 16777216 bytes received
+curl: (28) Operation timed out after 149133 milliseconds with 11500229 out of 16777216 bytes received
+curl: (28) Operation timed out after 149479 milliseconds with 8616645 out of 16777216 bytes received
+verified model-00001-of-00002.safetensors

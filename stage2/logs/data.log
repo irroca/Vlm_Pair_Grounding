@@ -1,0 +1,5 @@
+Verified 960 original images
+val {'prefix_verified_per_group': 128, 'unused': {'near': 83, 'far': 165}, 'selected_per_group': 80}
+testA {'prefix_verified_per_group': 48, 'unused': {'near': 69, 'far': 137}, 'selected_per_group': 30}
+testB {'prefix_verified_per_group': 48, 'unused': {'near': 36, 'far': 56}, 'selected_per_group': 30}
+Holdout 280 skipped 0 SHA256 ce7fe75be5d0166d867baeefe187a67b6cc38ab649f5d4490dad2896871c1417

@@ -1,0 +1,17 @@
+{
+  "direct": {
+    "generations": 256,
+    "seconds": 15.64410957088694,
+    "peak_allocated_gib": 9.952789306640625
+  },
+  "blind": {
+    "generations": 128,
+    "seconds": 0.9014538982883096,
+    "peak_allocated_gib": 8.502365112304688
+  },
+  "grounded": {
+    "generations": 256,
+    "seconds": 50.51422981824726,
+    "peak_allocated_gib": 10.158974647521973
+  }
+}

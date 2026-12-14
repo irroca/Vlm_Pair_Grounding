@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+models/
+data/images/
+data/*.zip
+runs/
+cache/
+tmp/
+logs/
+
+data/*.parquet
+.ruff_cache/

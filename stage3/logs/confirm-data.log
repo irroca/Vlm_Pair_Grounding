@@ -1,0 +1,3 @@
+Verified 1,240 original images
+confirm {'eligible_before_dedup': {'near': 816, 'far': 962}, 'selected_per_group': 128, 'images': 256}
+{'sha256': '8ee2520e92742d06366825f36d6be83685ddeeb7627f79fac8735fe17131191e', 'source': 'val2017', 'stats': {'eligible_before_dedup': {'near': 816, 'far': 962}, 'selected_per_group': 128, 'images': 256}, 'unique_total': 1880, 'skipped': []}

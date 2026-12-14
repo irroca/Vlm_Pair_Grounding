@@ -1,0 +1,9 @@
+{
+  "name": "mixed-s42",
+  "seconds": 355.9439748977311,
+  "batch": 16,
+  "records": 2048,
+  "peak_allocated_gib": 9.355072021484375,
+  "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392",
+  "adapter_sha": "bd5ee221d67f9c7b494a0b22e10fffafd5c8f30cb2f11ad1474a6dbe7b25384e"
+}

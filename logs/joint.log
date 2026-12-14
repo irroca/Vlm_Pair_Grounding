@@ -1,0 +1,29 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.93s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+trainable 5898240 examples 64 kind joint
+{"reward": 0.7799769639968872, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -2.0489096641540527e-07, "grad_norm": 0.3554195165634155, "step": 1, "elapsed": 7.083920191042125}
+{"reward": 0.4415450990200043, "active_groups": 3, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": 2.1606683731079102e-07, "grad_norm": 0.18169043958187103, "step": 2, "elapsed": 13.90838483069092}
+{"reward": 0.5406375527381897, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -4.3213367462158203e-07, "grad_norm": 0.2071438729763031, "step": 3, "elapsed": 20.67205962073058}
+{"reward": 0.7798669338226318, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": 1.5795230865478516e-06, "grad_norm": 0.1798086017370224, "step": 4, "elapsed": 27.28627393580973}
+{"reward": 0.6165861487388611, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -3.7997961044311523e-07, "grad_norm": 0.2684941291809082, "step": 5, "elapsed": 33.95058106165379}
+{"reward": 0.5838461518287659, "active_groups": 3, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": 5.587935447692871e-07, "grad_norm": 0.1730239987373352, "step": 6, "elapsed": 40.5901839309372}
+{"reward": 0.7917936444282532, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -6.51925802230835e-07, "grad_norm": 0.25496408343315125, "step": 7, "elapsed": 47.28775075497106}
+{"reward": 0.5358451008796692, "active_groups": 3, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -1.471489667892456e-07, "grad_norm": 0.18832571804523468, "step": 8, "elapsed": 53.661998700816184}
+{"reward": 0.45978713035583496, "active_groups": 3, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -5.681067705154419e-08, "grad_norm": 0.17420423030853271, "step": 9, "elapsed": 61.07752977870405}
+{"reward": 0.7056390643119812, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -2.253800630569458e-07, "grad_norm": 0.1860639899969101, "step": 10, "elapsed": 67.97354529192671}
+{"reward": 0.5705221891403198, "active_groups": 3, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -5.587935447692871e-08, "grad_norm": 0.18708381056785583, "step": 11, "elapsed": 74.74235800560564}
+{"reward": 0.7622330188751221, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": 4.76837158203125e-07, "grad_norm": 0.16290688514709473, "step": 12, "elapsed": 81.64406601665542}
+{"reward": 0.6481861472129822, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -3.725290298461914e-08, "grad_norm": 0.18019598722457886, "step": 13, "elapsed": 88.54238603496924}
+{"reward": 0.7155376672744751, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": 1.4901161193847656e-07, "grad_norm": 0.20271146297454834, "step": 14, "elapsed": 95.36105006281286}
+{"reward": 0.6805802583694458, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": 3.725290298461914e-08, "grad_norm": 0.19010931253433228, "step": 15, "elapsed": 102.27888580597937}
+{"reward": 0.7879562973976135, "active_groups": 4, "groups": 4, "parsed": 16, "outputs": 16, "truncated": 0, "loss": -3.8370490074157715e-07, "grad_norm": 0.1984410583972931, "step": 16, "elapsed": 110.05553625198081}
+done 110.12658511195332 11.921238422393799
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.68s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]
+NVIDIA L40 256 images
+grounded 0 512 '{"A": [0, 0, 1000, 1000], "B": [73, 0, 852, 288], "answer": "left"}'
+grounded 80 512 '{"A": [0, 183, 460, 730], "B": [266, 105, 663, 576], "answer": "left"}'
+grounded 160 512 '{"A": [609, 483, 682, 690], "B": [648, 483, 725, 721], "answer": "left"}'
+grounded 240 512 '{"A": [837, 905, 885, 1000], "B": [655, 777, 1000, 989], "answer": "left"}'
+grounded 320 512 '{"A": [232, 888, 627, 1000], "B": [0, 462, 1000, 987], "answer": "left"}'
+grounded 400 512 '{"A": [393, 200, 575, 626], "B": [470, 888, 517, 921], "answer": "right"}'
+grounded 480 512 '{"A": [867, 314, 972, 426], "B": [789, 619, 880, 764], "answer": "right"}'
+{'generations': 512, 'seconds': 98.88902485789731, 'peak_allocated_gib': 10.178972244262695}

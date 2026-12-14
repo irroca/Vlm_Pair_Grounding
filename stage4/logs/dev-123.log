@@ -1,0 +1,20 @@
+Sun Dec 13 04:47:57 UTC 2026 GPU 3 starting crop/dev 123
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.15s/it]
+dev 0 512 {'id': 289343, 'flip': False, 'role': 'a', 'crop': [0, 143, 461, 604], 'local_raw': '[442, 345, 560, 667]', 'tokens': 144}
+dev 32 512 {'id': 417285, 'flip': False, 'role': 'b', 'crop': [97, 0, 447, 320], 'local_raw': '[334, 536, 665, 797]', 'tokens': 144}
+dev 64 512 {'id': 468925, 'flip': False, 'role': 'a', 'crop': [411, 0, 640, 229], 'local_raw': '[530, 286, 706, 406]', 'tokens': 144}
+dev 96 512 {'id': 56344, 'flip': False, 'role': 'a', 'crop': [242, 270, 434, 462], 'local_raw': '[406, 414, 582, 609]', 'tokens': 144}
+dev 128 512 {'id': 226147, 'flip': False, 'role': 'a', 'crop': [77, 231, 311, 465], 'local_raw': '[338, 380, 688, 625]', 'tokens': 144}
+dev 160 512 {'id': 166747, 'flip': False, 'role': 'b', 'crop': [71, 16, 353, 298], 'local_raw': '[420, 430, 607, 530]', 'tokens': 144}
+dev 192 512 {'id': 530624, 'flip': False, 'role': 'a', 'crop': [0, 0, 640, 478], 'local_raw': '[154, 224, 954, 630]', 'tokens': 144}
+dev 224 512 {'id': 549674, 'flip': False, 'role': 'b', 'crop': [121, 237, 313, 429], 'local_raw': '[398, 398, 612, 620]', 'tokens': 144}
+dev 256 512 {'id': 393115, 'flip': False, 'role': 'a', 'crop': [0, 0, 630, 640], 'local_raw': '[89, 204, 900, 892]', 'tokens': 144}
+dev 288 512 {'id': 377368, 'flip': False, 'role': 'b', 'crop': [212, 0, 572, 360], 'local_raw': '[330, 144, 670, 384]', 'tokens': 144}
+dev 320 512 {'id': 476514, 'flip': False, 'role': 'b', 'crop': [218, 135, 410, 327], 'local_raw': '[455, 380, 538, 650]', 'tokens': 144}
+dev 352 512 {'id': 313034, 'flip': False, 'role': 'b', 'crop': [223, 206, 415, 398], 'local_raw': '[406, 350, 562, 670]', 'tokens': 144}
+dev 384 512 {'id': 111609, 'flip': False, 'role': 'b', 'crop': [236, 25, 640, 429], 'local_raw': '[665, 809, 1000, 1000]', 'tokens': 144}
+dev 416 512 {'id': 30213, 'flip': False, 'role': 'a', 'crop': [223, 138, 415, 330], 'local_raw': '[375, 432, 632, 562]', 'tokens': 144}
+dev 448 512 {'id': 494913, 'flip': False, 'role': 'a', 'crop': [408, 121, 600, 313], 'local_raw': '[406, 375, 562, 656]', 'tokens': 144}
+dev 480 512 {'id': 474164, 'flip': False, 'role': 'a', 'crop': [13, 0, 580, 567], 'local_raw': '[424, 313, 587, 643]', 'tokens': 144}
+dev {'seconds': 29.80935676302761, 'peak_allocated_gib': 9.800495624542236, 'rows': 512}
+Sun Dec 13 04:48:36 UTC 2026 done crop/dev 123

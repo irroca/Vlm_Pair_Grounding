@@ -1,0 +1,5 @@
+Verified 1,240 original images
+train {'eligible_before_dedup': {'near': 142, 'far': 251}, 'selected_per_group': 64, 'images': 128}
+test {'eligible_before_dedup': {'near': 944, 'far': 1090}, 'selected_per_group': 128, 'images': 256}
+Verified 1,624 distinct images. Skipped duplicates: 0
+independent resampling matched
