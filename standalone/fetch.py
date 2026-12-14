@@ -31,7 +31,7 @@ def local(name):
     return path
 
 
-def records():
+def records(*, hf_mirror=False):
     data = LIST.read_bytes()
     if (
         hashlib.sha256(data).hexdigest()
@@ -54,6 +54,14 @@ def records():
             loc = urlsplit(url)
             if loc.scheme != "https" or loc.netloc not in HOSTS:
                 raise ValueError(f"Unexpected URL for {name}")
+        # Only redirect the three pinned benchmark URLs on explicit request.
+        # Keep the original as a fallback and never change the expected digest.
+        if hf_mirror and rec["group"] == "benchmarks":
+            url = urlsplit(rec["url"])
+            if url.netloc != "huggingface.co":
+                raise ValueError(f"Unexpected benchmark origin for {name}")
+            rec["mirror"] = rec["url"]
+            rec["url"] = url._replace(netloc="hf-mirror.com").geturl()
         items[name] = rec
     return items
 
@@ -177,6 +185,11 @@ def main():
     ap.add_argument(
         "--jobs", type=int, default=8, help="Parallel file or chunk requests (1-32)"
     )
+    ap.add_argument(
+        "--hf-mirror",
+        action="store_true",
+        help="Try hf-mirror.com first for benchmarks only. Verify the same SHA-256.",
+    )
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument(
         "--list", action="store_true", help="Show total sizes only, without network"
@@ -188,7 +201,7 @@ def main():
     if not 1 <= args.jobs <= 32:
         ap.error("--jobs must be between 1 and 32")
     selected = set(GROUPS if "all" in args.groups else args.groups)
-    items = records()
+    items = records(hf_mirror=args.hf_mirror)
     for group in ("sources", "images", "benchmarks", "model"):
         if group not in selected:
             continue

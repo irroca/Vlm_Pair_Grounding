@@ -31,6 +31,44 @@ class TestRestore(unittest.TestCase):
         self.enterContext(mock.patch.object(fetch.time, "sleep"))
         self.curl = self.enterContext(mock.patch.object(fetch.subprocess, "run"))
 
+    def test_opt_in_benchmark_mirror(self):
+        default = fetch.records()
+        selected = fetch.records(hf_mirror=True)
+        changed = {name for name in default if default[name] != selected[name]}
+        self.assertEqual(
+            changed,
+            {"data/test_3d.parquet", "data/test_3d.jsonl", "data/blink-depth.parquet"},
+        )
+        for name in changed:
+            row = default[name]
+            self.assertEqual(
+                selected[name],
+                dict(
+                    row,
+                    url=row["url"].replace("huggingface.co", "hf-mirror.com"),
+                    mirror=row["url"],
+                ),
+            )
+
+    def test_mirror_fallback(self):
+        rec = item(b"verified", group="benchmarks")
+        rec.update(
+            url="https://hf-mirror.com/example", mirror="https://huggingface.co/example"
+        )
+
+        def response(cmd, **_):
+            data = b"rejected" if cmd[-1] == rec["url"] else b"verified"
+            Path(cmd[cmd.index("-o") + 1]).write_bytes(data)
+            return subprocess.CompletedProcess(cmd, 0, b"200")
+
+        with mock.patch.object(fetch.subprocess, "run", side_effect=response) as curl:
+            fetch.restore(rec)
+        self.assertEqual(
+            [call.args[0][-1] for call in curl.call_args_list],
+            [rec["url"], rec["mirror"]],
+        )
+        self.assertEqual((self.root / rec["path"]).read_bytes(), b"verified")
+
     def test_paths(self):
         for path in ("../escape", "/absolute"):
             with self.assertRaises(ValueError):
