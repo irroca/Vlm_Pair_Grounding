@@ -1,0 +1,3 @@
+# Frozen manifests hash raw bytes on all platforms.
+* -text
+*.safetensors -filter -diff -merge
