@@ -1,0 +1,45 @@
+manifests = [
+  "data/v2/diagnostic-val.jsonl", "data/v2/diagnostic-heldout.jsonl",
+  "data/v2/val.jsonl", "data/v2/testA.jsonl", "data/v2/testB.jsonl",
+  "data/v2/plus-testA.jsonl", "data/v2/plus-testB.jsonl",
+  "data/v2/vstar.jsonl", "data/v2/hr-4k.jsonl", "data/v2/hr-8k.jsonl",
+  "data/v2/cv3d.jsonl", "data/v2/blink.jsonl"
+]
+[bootstrap]
+repetitions = 5000
+seed = 42
+
+[model]
+model_path = "models/Qwen3-VL-4B-Instruct"
+attention = "sdpa"
+min_tokens = 64
+max_tokens = 384
+max_new_tokens = 160
+
+[variants.base]
+mode = "single_pass"
+
+[variants.highres]
+mode = "highres"
+max_tokens = 1024
+
+[variants.heuristic]
+mode = "heuristic_crop"
+
+[variants.sft]
+mode = "active_zoom"
+sft = "runs/sft/final"
+
+[variants.grpo_single]
+mode = "single_pass"
+sft = "runs/sft/final"
+adapter = "runs/grpo_single/final"
+
+[variants.grpo_active]
+mode = "active_zoom"
+sft = "runs/sft/final"
+adapter = "runs/grpo_active/final"
+
+[variants.lang_r8]
+mode = "active_zoom"
+sft = "runs/lang_r8/final"

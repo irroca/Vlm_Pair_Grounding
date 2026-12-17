@@ -1,0 +1,21 @@
+[model]
+model_path = "models/Qwen3-VL-4B-Instruct"
+preset = "lang_attn_r8"
+attention = "sdpa"
+min_tokens = 64
+max_tokens = 384
+checkpointing = true
+
+[train]
+manifest = "data/v2/sft.jsonl"
+validation = "data/v2/val.jsonl"
+output = "runs/lang_r8"
+batch_size = 1
+accumulation = 4
+lr = 0.0001
+warmup_ratio = 0.05
+max_steps = 500
+eval_every = 50
+eval_samples = 32
+save_every = 100
+seed = 42

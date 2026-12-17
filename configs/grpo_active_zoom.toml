@@ -1,0 +1,35 @@
+[model]
+model_path = "models/Qwen3-VL-4B-Instruct"
+sft = "runs/sft/final"
+preset = "lang_full_r16"
+attention = "sdpa"
+min_tokens = 64
+max_tokens = 384
+checkpointing = true
+
+[train]
+manifest = "data/v2/rl.jsonl"
+output = "runs/grpo_active"
+mode = "active_zoom"
+group_size = 8
+rollout_batch = 2
+temperature = 0.9
+max_new_tokens = 160
+batch_size = 1
+accumulation = 1
+inner_epochs = 1
+epsilon = 0.2
+beta = 0.04
+zoom_penalty = 0.05
+lr = 0.000005
+warmup_ratio = 0.05
+max_steps = 750
+save_every = 100
+seed = 42
+
+[train.weights]
+reward_format = 0.2
+reward_loc = 1.0
+reward_ans = 1.0
+reward_consist = 0.25
+reward_eff = 1.0

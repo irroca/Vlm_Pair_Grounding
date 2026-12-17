@@ -2,11 +2,11 @@
 
 This repository provides CPU tools for evaluating spatial grounding with **Qwen3-VL-4B-Instruct**. The original paired-object study asks whether changing an image changes the predicted boxes and the verbal answer consistently. The [historical evidence](#historical-evidence) includes the protocols and metrics for all four stages.
 
-Milestone 1 covers shared infrastructure. Training on RefCOCO and V* is outside this release.
+Milestones 2 and 3 add [data preparation, active zoom, training and evaluation](docs/post-training.md). The new experiments have CPU and mock tests. The historical tables contain no v2 training or inference measurements.
 
 ## Quick start
 
-Use Python 3.11 or newer. NumPy and Pillow are the only runtime dependencies.
+Use Python 3.11 or newer. NumPy and Pillow are the only required dependencies for the core CPU utilities.
 
 ```bash
 python3 -m venv .venv
