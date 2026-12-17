@@ -1,105 +1,0 @@
-stage4/design.md: OK
-stage4/core.py: OK
-stage4/crop.py: OK
-stage4/high.py: OK
-stage4/worker.sh: OK
-stage4/data/test.jsonl: OK
-stage4/data/confirm.jsonl: OK
-stage4/data/audit.json: OK
-stage2/results/adapters.sha256: OK
-infer.py: OK
-task.py: OK
-vlm.py: OK
-stage4/inputs.sha256: OK
-stage4/protocol.md: OK
-stage4/context.py: OK
-stage4/policy.py: OK
-stage4/results/policy.json: OK
-stage4/results/development.json: OK
-stage4/results/crop-fit-s123.jsonl: OK
-stage4/results/crop-fit-s42.jsonl: OK
-stage4/results/crop-dev-s123.jsonl: OK
-stage4/results/crop-dev-s42.jsonl: OK
-stage4/results/crop-hold-s123.jsonl: OK
-stage4/results/crop-hold-s42.jsonl: OK
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.87s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
-test 0 768
-test 32 768
-test 64 768
-test 96 768
-test 128 768
-test 160 768
-test 192 768
-test 224 768
-test 256 768
-test 288 768
-test 320 768
-test 352 768
-test 384 768
-test 416 768
-test 448 768
-test 480 768
-test 512 768
-test 544 768
-test 576 768
-test 608 768
-test 640 768
-test 672 768
-test 704 768
-test 736 768
-{'seconds': 46.40108150197193, 'peak_allocated_gib': 9.800495624542236, 'rows': 768}
-Sun Dec 13 04:53:47 UTC 2026 GPU 1 starting high/confirm 123
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]
-confirm 0 512
-confirm 16 512
-confirm 32 512
-confirm 48 512
-confirm 64 512
-confirm 80 512
-confirm 96 512
-confirm 112 512
-confirm 128 512
-confirm 144 512
-confirm 160 512
-confirm 176 512
-confirm 192 512
-confirm 208 512
-confirm 224 512
-confirm 240 512
-confirm 256 512
-confirm 272 512
-confirm 288 512
-confirm 304 512
-confirm 320 512
-confirm 336 512
-confirm 352 512
-confirm 368 512
-confirm 384 512
-confirm 400 512
-confirm 416 512
-confirm 432 512
-confirm 448 512
-confirm 464 512
-confirm 480 512
-confirm 496 512
-{'seconds': 132.95136125199497, 'peak_allocated_gib': 10.527698993682861, 'rows': 512}
-Sun Dec 13 04:56:09 UTC 2026 done high/confirm 123
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.75s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]
-confirm 0 512
-confirm 32 512
-confirm 64 512
-confirm 96 512
-confirm 128 512
-confirm 160 512
-confirm 192 512
-confirm 224 512
-confirm 256 512
-confirm 288 512
-confirm 320 512
-confirm 352 512
-confirm 384 512
-confirm 416 512
-confirm 448 512
-confirm 480 512
-{'seconds': 36.23336027003825, 'peak_allocated_gib': 9.800495624542236, 'rows': 512}
-finished high 123

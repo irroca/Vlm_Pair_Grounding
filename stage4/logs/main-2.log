@@ -1,43 +1,0 @@
-Sun Dec 13 04:49:05 UTC 2026 GPU 2 starting base/test 42
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.11s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.16s/it]
-NVIDIA L40 384 images
-grounded 0 768 '{"A": [0, 225, 1000, 989], "B": [166, 717, 780, 1000], "answer": "left"}'
-grounded 80 768 '{"A": [422, 584, 1000, 729], "B": [380, 15, 922, 500], "answer": "right"}'
-grounded 160 768 '{"A": [540, 469, 664, 557], "B": [10, 462, 182, 580], "answer": "right"}'
-grounded 240 768 '{"A": [172, 395, 812, 955], "B": [410, 120, 672, 927], "answer": "left"}'
-grounded 320 768 '{"A": [170, 0, 855, 340], "B": [614, 148, 969, 430], "answer": "left"}'
-grounded 400 768 '{"A": [909, 725, 1000, 782], "B": [534, 774, 834, 949], "answer": "right"}'
-grounded 480 768 '{"A": [630, 594, 903, 776], "B": [685, 36, 1000, 452], "answer": "left"}'
-grounded 560 768 '{"A": [700, 332, 957, 878], "B": [742, 86, 975, 283], "answer": "right"}'
-grounded 640 768 '{"A": [208, 287, 324, 500], "B": [140, 475, 390, 852], "answer": "right"}'
-grounded 720 768 '{"A": [375, 600, 595, 737], "B": [263, 383, 482, 686], "answer": "right"}'
-{'generations': 768, 'seconds': 144.09607331082225, 'peak_allocated_gib': 10.182281017303467}
-Sun Dec 13 04:51:38 UTC 2026 done base/test 42
-Sun Dec 13 04:51:38 UTC 2026 GPU 2 starting crop/test 42
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.75s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]
-test 0 768 {'id': 231527, 'flip': False, 'role': 'b', 'crop': [0, 0, 427, 640], 'local_raw': '[168, 716, 778, 1000]', 'tokens': 144}
-test 32 768 {'id': 231831, 'flip': False, 'role': 'b', 'crop': [5, 47, 197, 239], 'local_raw': '[158, 448, 562, 540]', 'tokens': 144}
-test 64 768 {'id': 280779, 'flip': False, 'role': 'b', 'crop': [134, 38, 597, 501], 'local_raw': '[458, 800, 655, 882]', 'tokens': 144}
-test 96 768 {'id': 216516, 'flip': False, 'role': 'b', 'crop': [0, 0, 480, 640], 'local_raw': '[89, 824, 853, 970]', 'tokens': 144}
-test 128 768 {'id': 78420, 'flip': False, 'role': 'a', 'crop': [73, 0, 640, 480], 'local_raw': '[575, 0, 915, 330]', 'tokens': 144}
-test 160 768 {'id': 154358, 'flip': False, 'role': 'a', 'crop': [161, 232, 353, 424], 'local_raw': '[335, 365, 675, 645]', 'tokens': 144}
-test 192 768 {'id': 4395, 'flip': False, 'role': 'b', 'crop': [0, 0, 425, 640], 'local_raw': '[412, 427, 645, 1000]', 'tokens': 144}
-test 224 768 {'id': 261888, 'flip': False, 'role': 'b', 'crop': [348, 109, 556, 317], 'local_raw': '[380, 335, 609, 656]', 'tokens': 144}
-test 256 768 {'id': 85195, 'flip': False, 'role': 'a', 'crop': [10, 0, 640, 480], 'local_raw': '[399, 226, 738, 615]', 'tokens': 144}
-test 288 768 {'id': 86956, 'flip': False, 'role': 'a', 'crop': [0, 282, 358, 640], 'local_raw': '[0, 368, 184, 679]', 'tokens': 144}
-test 320 768 {'id': 355325, 'flip': False, 'role': 'b', 'crop': [0, 0, 478, 542], 'local_raw': '[618, 180, 855, 520]', 'tokens': 144}
-test 352 768 {'id': 401250, 'flip': False, 'role': 'a', 'crop': [0, 0, 502, 332], 'local_raw': '[220, 340, 560, 877]', 'tokens': 144}
-test 384 768 {'id': 64084, 'flip': False, 'role': 'a', 'crop': [0, 0, 537, 436], 'local_raw': '[258, 148, 500, 550]', 'tokens': 144}
-test 416 768 {'id': 552842, 'flip': False, 'role': 'a', 'crop': [268, 168, 460, 360], 'local_raw': '[514, 430, 618, 510]', 'tokens': 144}
-test 448 768 {'id': 570782, 'flip': False, 'role': 'b', 'crop': [22, 170, 220, 368], 'local_raw': '[328, 425, 675, 570]', 'tokens': 144}
-test 480 768 {'id': 515077, 'flip': False, 'role': 'a', 'crop': [115, 0, 640, 479], 'local_raw': '[550, 597, 879, 760]', 'tokens': 144}
-test 512 768 {'id': 407298, 'flip': False, 'role': 'a', 'crop': [174, 14, 640, 480], 'local_raw': '[418, 650, 617, 980]', 'tokens': 144}
-test 544 768 {'id': 184384, 'flip': False, 'role': 'a', 'crop': [0, 0, 640, 480], 'local_raw': '[605, 0, 1000, 100]', 'tokens': 144}
-test 576 768 {'id': 468505, 'flip': False, 'role': 'b', 'crop': [0, 0, 640, 480], 'local_raw': '[214, 458, 738, 748]', 'tokens': 144}
-test 608 768 {'id': 491008, 'flip': False, 'role': 'b', 'crop': [179, 156, 371, 348], 'local_raw': '[440, 458, 570, 535]', 'tokens': 144}
-test 640 768 {'id': 340175, 'flip': False, 'role': 'a', 'crop': [44, 29, 296, 281], 'local_raw': '[368, 335, 570, 670]', 'tokens': 144}
-test 672 768 {'id': 121417, 'flip': False, 'role': 'a', 'crop': [160, 254, 352, 446], 'local_raw': '[328, 356, 665, 628]', 'tokens': 144}
-test 704 768 {'id': 479248, 'flip': False, 'role': 'a', 'crop': [0, 288, 192, 480], 'local_raw': '[40, 615, 234, 740]', 'tokens': 144}
-test 736 768 {'id': 339823, 'flip': False, 'role': 'b', 'crop': [0, 0, 484, 640], 'local_raw': '[188, 62, 814, 555]', 'tokens': 144}
-test {'seconds': 44.632168483920395, 'peak_allocated_gib': 9.800495624542236, 'rows': 768}
-Sun Dec 13 04:52:31 UTC 2026 done crop/test 42

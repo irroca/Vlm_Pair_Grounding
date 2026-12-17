@@ -1,21 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
-NVIDIA L40 256 images
-direct 0 512 'left'
-direct 80 512 'left'
-direct 160 512 'left'
-direct 240 512 'left'
-direct 320 512 'left'
-direct 400 512 'left'
-direct 480 512 'right'
-{'generations': 512, 'seconds': 32.663041978143156, 'peak_allocated_gib': 9.977206707000732}
-grounded 0 512 '{"A": [0, 0, 1000, 1000], "B": [73, 0, 852, 286], "answer": "left"}'
-grounded 80 512 '{"A": [0, 183, 460, 730], "B": [266, 105, 663, 570], "answer": "left"}'
-grounded 160 512 '{"A": [612, 483, 683, 690], "B": [648, 483, 725, 721], "answer": "left"}'
-grounded 240 512 '{"A": [837, 905, 885, 1000], "B": [655, 770, 1000, 989], "answer": "left"}'
-grounded 320 512 '{"A": [232, 888, 627, 1000], "B": [0, 460, 1000, 987], "answer": "left"}'
-grounded 400 512 '{"A": [393, 200, 575, 626], "B": [472, 888, 516, 920], "answer": "right"}'
-grounded 480 512 '{"A": [867, 314, 972, 426], "B": [789, 619, 880, 764], "answer": "right"}'
-{'generations': 512, 'seconds': 96.96266608033329, 'peak_allocated_gib': 10.177080154418945}
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]
-direct {'n': 124, 'generations': 124, 'correct': 104, 'accuracy': 0.8387096774193549, 'invalid': 0, 'gold_a_rate': 0.5161290322580645, 'pred_a_rate': 0.5806451612903226, 'a_bias': 0.06451612903225806, 'majority_accuracy': 0.5161290322580645, 'mean_visual_tokens': 178.83870967741936}
-blind {'n': 124, 'generations': 1, 'correct': 64, 'accuracy': 0.5161290322580645, 'invalid': 0, 'gold_a_rate': 0.5161290322580645, 'pred_a_rate': 1.0, 'a_bias': 0.4838709677419355, 'majority_accuracy': 0.5161290322580645, 'mean_visual_tokens': 0.0}

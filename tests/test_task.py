@@ -1,12 +1,12 @@
 """CPU-only checks for the paired task and its frozen COCO split manifests."""
+
 import json
-from pathlib import Path
-import sys
 import unittest
+from pathlib import Path
+
+from legacy import task
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import task
 
 
 class GeometryTests(unittest.TestCase):
@@ -30,9 +30,20 @@ class GeometryTests(unittest.TestCase):
     def test_invalid_boxes_get_no_overlap(self):
         full = [0, 0, 1000, 1000]
         self.assertTrue(task.valid_box(full))
-        for box in (None, "1234", [], [1, 2, 3], [False, 0, 1, 2], [0, 0, "1", 2],
-                    [1, 0, 1, 2], [0, 2, 2, 1], [-1, 0, 1, 1], [0, 0, 1001, 1],
-                    [0, 0, float("nan"), 2], [0, 0, 2, float("inf")]):
+        for box in (
+            None,
+            "1234",
+            [],
+            [1, 2, 3],
+            [False, 0, 1, 2],
+            [0, 0, "1", 2],
+            [1, 0, 1, 2],
+            [0, 2, 2, 1],
+            [-1, 0, 1, 1],
+            [0, 0, 1001, 1],
+            [0, 0, float("nan"), 2],
+            [0, 0, 2, float("inf")],
+        ):
             with self.subTest(box=box):
                 self.assertFalse(task.valid_box(box))
                 self.assertEqual(task.iou(full, box), 0)
@@ -60,9 +71,16 @@ class OutputTests(unittest.TestCase):
                 self.assertEqual(task.parse(raw, mode), (None, None, None, False))
 
     def test_reject_ambiguous_json(self):
-        for raw in ("", "[]", "{", self.raw + self.raw, self.raw + " left",
-                    '{"answer":"right",' + self.raw[1:], json.dumps(dict(self.obj, C=[])),
-                    json.dumps(dict(answer="left", A=self.obj["A"]))):
+        for raw in (
+            "",
+            "[]",
+            "{",
+            self.raw + self.raw,
+            self.raw + " left",
+            '{"answer":"right",' + self.raw[1:],
+            json.dumps(dict(self.obj, C=[])),
+            json.dumps(dict(answer="left", A=self.obj["A"])),
+        ):
             with self.subTest(raw=raw):
                 self.assertEqual(task.parse(raw, "grounded"), (None, None, None, False))
 
@@ -97,7 +115,7 @@ class OutputTests(unittest.TestCase):
                 raw = json.dumps(dict(self.obj, **changes))
                 record = task.score(self.row, "grounded", raw)
                 self.assertTrue(record["format_ok"])
-                for kind, value in zip(("answer", "joint", "consistent"), expected):
+                for kind, value in zip(("answer", "joint", "consistent"), expected, strict=True):
                     self.assertAlmostEqual(task.reward(record, kind), value)
 
 
@@ -107,8 +125,9 @@ class ManifestTests(unittest.TestCase):
         data = ROOT / "data"
         cls.pools = json.loads((data / "pools.json").read_text())
         cls.selection = json.loads((data / "selection.json").read_text())
-        cls.splits = {s: task.load_jsonl(data / f"{s}.jsonl")
-                      for s in ("train", "val", "testA", "testB")}
+        cls.splits = {
+            s: task.load_jsonl(data / f"{s}.jsonl") for s in ("train", "val", "testA", "testB")
+        }
 
     def test_split_membership_balance_and_no_leakage(self):
         pool_ids, ids, digests, annotations = set(), set(), set(), set()
@@ -126,8 +145,12 @@ class ManifestTests(unittest.TestCase):
                 with self.subTest(split=split, image=r["id"]):
                     self.assertIn(r["id"], pool)
                     self.assertRegex(r["sha256"], r"^[0-9a-f]{64}$")
-                    for seen, key in ((ids, "id"), (digests, "sha256"),
-                                      (annotations, "ann_a"), (annotations, "ann_b")):
+                    for seen, key in (
+                        (ids, "id"),
+                        (digests, "sha256"),
+                        (annotations, "ann_a"),
+                        (annotations, "ann_b"),
+                    ):
                         self.assertNotIn(r[key], seen, key)
                         seen.add(r[key])
 
@@ -151,8 +174,10 @@ class ManifestTests(unittest.TestCase):
                         self.assertEqual(task.prompt(src, mode), task.prompt(flip, mode))
                     self.assertEqual(task.prompt(src, "blind"), task.prompt(src, "direct"))
                     for v in (src, flip):
-                        self.assertEqual(task.parse(task.target(v), "grounded"),
-                                         (v["gold"], v["gt_a"], v["gt_b"], True))
+                        self.assertEqual(
+                            task.parse(task.target(v), "grounded"),
+                            (v["gold"], v["gt_a"], v["gt_b"], True),
+                        )
 
 
 if __name__ == "__main__":

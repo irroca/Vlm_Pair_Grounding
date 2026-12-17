@@ -1,57 +1,0 @@
-stage4/design.md: OK
-stage4/core.py: OK
-stage4/crop.py: OK
-stage4/high.py: OK
-stage4/worker.sh: OK
-stage4/data/test.jsonl: OK
-stage4/data/confirm.jsonl: OK
-stage4/data/audit.json: OK
-stage2/results/adapters.sha256: OK
-infer.py: OK
-task.py: OK
-vlm.py: OK
-stage4/inputs.sha256: OK
-stage4/protocol.md: OK
-stage4/context.py: OK
-stage4/policy.py: OK
-stage4/results/policy.json: OK
-stage4/results/development.json: OK
-stage4/results/crop-fit-s123.jsonl: OK
-stage4/results/crop-fit-s42.jsonl: OK
-stage4/results/crop-dev-s123.jsonl: OK
-stage4/results/crop-dev-s42.jsonl: OK
-stage4/results/crop-hold-s123.jsonl: OK
-stage4/results/crop-hold-s42.jsonl: OK
-Sun Dec 13 04:52:28 UTC 2026 GPU 3 starting base/confirm 123
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]
-NVIDIA L40 256 images
-grounded 0 512 '{"A": [0, 698, 1000, 989], "B": [466, 647, 744, 780], "answer": "left"}'
-grounded 80 512 '{"A": [455, 166, 709, 340], "B": [587, 515, 654, 610], "answer": "left"}'
-grounded 160 512 '{"A": [110, 650, 997, 989], "B": [74, 84, 790, 745], "answer": "right"}'
-grounded 240 512 '{"A": [407, 55, 724, 832], "B": [224, 740, 784, 890], "answer": "right"}'
-grounded 320 512 '{"A": [670, 392, 809, 520], "B": [670, 392, 809, 520], "answer": "left"}'
-grounded 400 512 '{"A": [0, 140, 1000, 987], "B": [422, 0, 800, 200], "answer": "left"}'
-grounded 480 512 '{"A": [955, 222, 998, 401], "B": [777, 574, 1000, 744], "answer": "right"}'
-{'generations': 512, 'seconds': 95.09485395113006, 'peak_allocated_gib': 10.113657474517822}
-Sun Dec 13 04:54:12 UTC 2026 done base/confirm 123
-Sun Dec 13 04:54:12 UTC 2026 GPU 3 starting crop/confirm 123
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]
-confirm 0 512 {'id': 568195, 'flip': False, 'role': 'b', 'crop': [70, 278, 427, 635], 'local_raw': '[365, 374, 695, 616]', 'tokens': 144}
-confirm 32 512 {'id': 14038, 'flip': False, 'role': 'b', 'crop': [383, 116, 575, 308], 'local_raw': '[395, 357, 615, 675]', 'tokens': 144}
-confirm 64 512 {'id': 473869, 'flip': False, 'role': 'a', 'crop': [47, 0, 547, 427], 'local_raw': '[335, 827, 430, 875]', 'tokens': 144}
-confirm 96 512 {'id': 34873, 'flip': False, 'role': 'b', 'crop': [198, 2, 640, 444], 'local_raw': '[318, 456, 700, 546]', 'tokens': 144}
-confirm 128 512 {'id': 512476, 'flip': False, 'role': 'b', 'crop': [316, 203, 508, 395], 'local_raw': '[430, 443, 555, 570]', 'tokens': 144}
-confirm 160 512 {'id': 154718, 'flip': False, 'role': 'a', 'crop': [0, 0, 375, 500], 'local_raw': '[190, 648, 657, 786]', 'tokens': 144}
-confirm 192 512 {'id': 173008, 'flip': False, 'role': 'a', 'crop': [0, 288, 192, 480], 'local_raw': '[260, 820, 480, 980]', 'tokens': 144}
-confirm 224 512 {'id': 530146, 'flip': False, 'role': 'a', 'crop': [438, 169, 640, 371], 'local_raw': '[694, 356, 1000, 610]', 'tokens': 144}
-confirm 256 512 {'id': 569972, 'flip': False, 'role': 'b', 'crop': [0, 188, 371, 559], 'local_raw': '[298, 466, 622, 548]', 'tokens': 144}
-confirm 288 512 {'id': 201646, 'flip': False, 'role': 'a', 'crop': [0, 0, 540, 427], 'local_raw': '[375, 607, 421, 700]', 'tokens': 144}
-confirm 320 512 {'id': 455716, 'flip': False, 'role': 'a', 'crop': [340, 64, 607, 331], 'local_raw': '[334, 378, 904, 630]', 'tokens': 144}
-confirm 352 512 {'id': 396518, 'flip': False, 'role': 'b', 'crop': [113, 0, 500, 375], 'local_raw': '[659, 624, 1000, 850]', 'tokens': 144}
-confirm 384 512 {'id': 63740, 'flip': False, 'role': 'a', 'crop': [224, 183, 497, 456], 'local_raw': '[365, 463, 620, 544]', 'tokens': 144}
-confirm 416 512 {'id': 475572, 'flip': False, 'role': 'b', 'crop': [0, 0, 640, 431], 'local_raw': '[0, 720, 998, 989]', 'tokens': 144}
-confirm 448 512 {'id': 366884, 'flip': False, 'role': 'b', 'crop': [338, 158, 530, 350], 'local_raw': '[400, 208, 600, 680]', 'tokens': 144}
-confirm 480 512 {'id': 429598, 'flip': False, 'role': 'a', 'crop': [382, 21, 640, 279], 'local_raw': '[898, 334, 990, 666]', 'tokens': 144}
-confirm {'seconds': 30.429143115878105, 'peak_allocated_gib': 9.800495624542236, 'rows': 512}
-Sun Dec 13 04:54:50 UTC 2026 done crop/confirm 123
-finished base 123

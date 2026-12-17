@@ -1,34 +1,0 @@
-starting probe clean-s123 on GPU 0
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.07s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.15s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.14s/it]
-clean-s123 0 2048 5.0
-clean-s123 160 2048 50.3
-clean-s123 320 2048 94.2
-clean-s123 480 2048 135.1
-clean-s123 640 2048 177.0
-clean-s123 800 2048 216.4
-clean-s123 960 2048 243.4
-clean-s123 1120 2048 272.1
-clean-s123 1280 2048 299.3
-clean-s123 1440 2048 326.2
-clean-s123 1600 2048 352.2
-clean-s123 1760 2048 381.2
-clean-s123 1920 2048 410.1
-{"name": "clean-s123", "seconds": 430.3851581811905, "batch": 16, "records": 2048, "peak_allocated_gib": 9.355072021484375, "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13", "adapter_sha": "4293f0b0ee99a9a5302fa1fe724b6f14655afd8d376d1b0db900e15d6e51ccde"}
-done probe clean-s123
-starting probe grpo-s42 on GPU 0
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.93s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
-grpo-s42 0 2048 3.2
-grpo-s42 160 2048 31.6
-grpo-s42 320 2048 58.5
-grpo-s42 480 2048 87.2
-grpo-s42 640 2048 114.8
-grpo-s42 800 2048 143.2
-grpo-s42 960 2048 169.5
-grpo-s42 1120 2048 197.9
-grpo-s42 1280 2048 225.1
-grpo-s42 1440 2048 252.4
-grpo-s42 1600 2048 278.2
-grpo-s42 1760 2048 306.8
-grpo-s42 1920 2048 335.2
-{"name": "grpo-s42", "seconds": 355.4173587630503, "batch": 16, "records": 2048, "peak_allocated_gib": 9.355072021484375, "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392", "adapter_sha": "185ec62a98706df130dfb913ec347a328d2fde2434dd91d7d2f3f2c5142a53a6"}
-done probe grpo-s42

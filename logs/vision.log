@@ -1,9 +1,0 @@
-Looking in indexes: https://mirrors.pku.edu.cn/pypi/web/simple
-Collecting torchvision==0.23.0
-  Downloading https://mirrors.pku.edu.cn/pypi/web/packages/e4/b5/3e580dcbc16f39a324f3dd71b90edbf02a42548ad44d2b4893cc92b1194b/torchvision-0.23.0-cp312-cp312-manylinux_2_28_x86_64.whl (8.6 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 60.6 MB/s eta 0:00:00
-Installing collected packages: torchvision
-Successfully installed torchvision-0.23.0
-
-[notice] A new release of pip is available: 25.0.1 -> 26.3.1
-[notice] To update, run: pip install --upgrade pip

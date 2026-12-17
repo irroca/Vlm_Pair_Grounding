@@ -1,18 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.83s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]
-NVIDIA L40 256 images
-direct 0 512 'left'
-direct 80 512 'left'
-direct 160 512 'left'
-direct 240 512 'left'
-direct 320 512 'left'
-direct 400 512 'left'
-direct 480 512 'right'
-{'generations': 512, 'seconds': 13.83193950727582, 'peak_allocated_gib': 8.85517406463623}
-grounded 0 512 '{\n  "A": [0, 0, 1000, 1000],\n  "B": [64, 0, 856, 286],\n  "answer": "right"\n}'
-grounded 80 512 '{\n  "A": [0, 197, 808, 750],\n  "B": [278, 98, 658, 556],\n  "answer": "left"\n}'
-grounded 160 512 '{\n  "A": [625, 486, 695, 703],\n  "B": [655, 486, 710, 703],\n  "answer": "right"\n}'
-grounded 240 512 '{\n  "A": [825, 897, 885, 1000],\n  "B": [698, 788, 1000, 1000],\n  "answer": "right"\n}'
-grounded 320 512 '{\n  "A": [220, 877, 638, 1000],\n  "B": [0, 460, 1000, 998],\n  "answer": "left"\n}'
-grounded 400 512 '{\n  "A": [387, 200, 575, 700],\n  "B": [488, 820, 562, 888],\n  "answer": "left"\n}'
-grounded 480 512 '{\n  "A": [850, 330, 978, 437],\n  "B": [800, 630, 998, 797],\n  "answer": "right"\n}'
-{'generations': 512, 'seconds': 79.65243261493742, 'peak_allocated_gib': 9.05591630935669}

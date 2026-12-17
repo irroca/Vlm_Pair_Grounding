@@ -1,4 +1,0 @@
-train {'pool_images': 2607, 'eligible': {'near': 398, 'far': 507}, 'per_group': 256, 'seed': 20261212}
-val {'pool_images': 1500, 'eligible': {'near': 211, 'far': 293}, 'per_group': 128, 'seed': 20261212}
-testA {'pool_images': 750, 'eligible': {'near': 117, 'far': 185}, 'per_group': 48, 'seed': 20261212}
-testB {'pool_images': 750, 'eligible': {'near': 84, 'far': 104}, 'per_group': 48, 'seed': 20261212}

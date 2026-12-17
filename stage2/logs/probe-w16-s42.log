@@ -1,9 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.68s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.49s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]
-w16-s42 0 256
-w16-s42 32 256
-w16-s42 64 256
-w16-s42 96 256
-w16-s42 128 256
-w16-s42 160 256
-w16-s42 192 256
-w16-s42 224 256

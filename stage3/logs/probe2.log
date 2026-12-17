@@ -1,34 +1,0 @@
-starting probe parent-s42 on GPU 2
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.94s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
-parent-s42 0 2048 2.9
-parent-s42 160 2048 23.7
-parent-s42 320 2048 60.4
-parent-s42 480 2048 100.5
-parent-s42 640 2048 141.7
-parent-s42 800 2048 183.1
-parent-s42 960 2048 222.4
-parent-s42 1120 2048 264.6
-parent-s42 1280 2048 296.6
-parent-s42 1440 2048 325.9
-parent-s42 1600 2048 354.1
-parent-s42 1760 2048 385.7
-parent-s42 1920 2048 420.3
-{"name": "parent-s42", "seconds": 441.6865579970181, "batch": 16, "records": 2048, "peak_allocated_gib": 9.355072021484375, "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392", "adapter_sha": "0c6d318920be638390cecd938d54c57fd55d3ae299231e990e4797e8487754b4"}
-done probe parent-s42
-starting probe clean-s42 on GPU 2
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.88s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
-clean-s42 0 2048 3.7
-clean-s42 160 2048 33.0
-clean-s42 320 2048 63.2
-clean-s42 480 2048 94.6
-clean-s42 640 2048 123.6
-clean-s42 800 2048 152.7
-clean-s42 960 2048 179.6
-clean-s42 1120 2048 208.3
-clean-s42 1280 2048 236.6
-clean-s42 1440 2048 263.9
-clean-s42 1600 2048 290.7
-clean-s42 1760 2048 320.8
-clean-s42 1920 2048 356.8
-{"name": "clean-s42", "seconds": 385.51024474482983, "batch": 16, "records": 2048, "peak_allocated_gib": 9.355072021484375, "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392", "adapter_sha": "3d074497473c754b99b0f620ab7c665123f1614c926299b2605d6b2d537de450"}
-done probe clean-s42

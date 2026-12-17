@@ -1,20 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.22s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.95s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.99s/it]
-NVIDIA L40 280 images
-grounded 0 560 '{"A": [155, 467, 645, 890], "B": [0, 0, 1000, 1000], "answer": "right"}'
-grounded 80 560 '{"A": [453, 69, 757, 412], "B": [453, 325, 516, 532], "answer": "right"}'
-grounded 160 560 '{"A": [296, 192, 477, 310], "B": [430, 420, 612, 679], "answer": "left"}'
-grounded 240 560 '{"A": [360, 28, 504, 148], "B": [0, 0, 998, 989], "answer": "right"}'
-grounded 320 560 '{"A": [119, 587, 520, 850], "B": [67, 484, 463, 692], "answer": "right"}'
-grounded 400 560 '{"A": [370, 175, 487, 243], "B": [500, 84, 597, 154], "answer": "left"}'
-grounded 480 560 '{"A": [0, 248, 1000, 989], "B": [24, 560, 820, 989], "answer": "right"}'
-{'generations': 560, 'seconds': 111.34675625385717, 'peak_allocated_gib': 10.173037052154541}
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]
-NVIDIA L40 280 images
-grounded 0 560 '{"A": [155, 467, 645, 888], "B": [0, 0, 1000, 986], "answer": "left"}'
-grounded 80 560 '{"A": [455, 74, 758, 305], "B": [455, 326, 516, 530], "answer": "right"}'
-grounded 160 560 '{"A": [297, 193, 478, 310], "B": [430, 422, 612, 679], "answer": "left"}'
-grounded 240 560 '{"A": [360, 28, 505, 148], "B": [10, 0, 998, 989], "answer": "left"}'
-grounded 320 560 '{"A": [118, 597, 516, 847], "B": [67, 484, 464, 691], "answer": "right"}'
-grounded 400 560 '{"A": [370, 175, 487, 244], "B": [500, 84, 595, 155], "answer": "left"}'
-grounded 480 560 '{"A": [0, 248, 1000, 987], "B": [24, 560, 820, 987], "answer": "left"}'
-{'generations': 560, 'seconds': 115.10931127006188, 'peak_allocated_gib': 10.173037052154541}

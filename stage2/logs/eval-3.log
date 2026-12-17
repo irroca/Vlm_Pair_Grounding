@@ -1,20 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.24s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.97s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.01s/it]
-NVIDIA L40 280 images
-grounded 0 560 '{"A": [155, 467, 644, 890], "B": [0, 0, 1000, 1000], "answer": "right"}'
-grounded 80 560 '{"A": [454, 69, 758, 307], "B": [454, 325, 517, 530], "answer": "right"}'
-grounded 160 560 '{"A": [298, 192, 400, 275], "B": [354, 227, 475, 309], "answer": "left"}'
-grounded 240 560 '{"A": [358, 28, 502, 148], "B": [10, 1, 990, 989], "answer": "right"}'
-grounded 320 560 '{"A": [118, 587, 519, 847], "B": [66, 484, 464, 692], "answer": "right"}'
-grounded 400 560 '{"A": [370, 177, 487, 242], "B": [500, 84, 596, 150], "answer": "left"}'
-grounded 480 560 '{"A": [0, 248, 1000, 986], "B": [24, 560, 820, 986], "answer": "right"}'
-{'generations': 560, 'seconds': 105.10151001578197, 'peak_allocated_gib': 10.173037052154541}
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]
-NVIDIA L40 280 images
-grounded 0 560 '```json\n{\n  "A": [155, 467, 645, 890],\n  "B": [0, 0, 1000, 1000],\n  "answer": "left"\n}\n```'
-grounded 80 560 '{\n  "A": [453, 74, 758, 410],\n  "B": [453, 328, 517, 534],\n  "answer": "right"\n}'
-grounded 160 560 '{\n  "A": [297, 193, 477, 311],\n  "B": [430, 424, 612, 676],\n  "answer": "left"\n}'
-grounded 240 560 '```json\n{\n  "A": [527, 90, 987, 519],\n  "B": [0, 0, 998, 998],\n  "answer": "right"\n}\n```'
-grounded 320 560 '{\n  "A": [118, 597, 519, 849],\n  "B": [67, 485, 464, 693],\n  "answer": "right"\n}'
-grounded 400 560 '```json\n{\n  "A": [367, 177, 486, 244],\n  "B": [495, 87, 595, 157],\n  "answer": "left"\n}\n```'
-grounded 480 560 '```json\n{\n  "A": [0, 248, 1000, 998],\n  "B": [25, 561, 821, 998],\n  "answer": "left"\n}\n```'
-{'generations': 560, 'seconds': 115.34126590099186, 'peak_allocated_gib': 10.173038005828857}

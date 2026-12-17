@@ -1,14 +1,34 @@
+# Local development
 .venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
 .DS_Store
-models/
+/.agents/
+
+# Downloaded inputs and model weights
+*.safetensors
+*.parquet
+*.zip
 data/images/
-data/*.zip
+confirm/images/
+models/
+sources/
+
+# Generated experiment outputs
 runs/
+artifacts/
+logs/
+*.log
 cache/
 tmp/
-logs/
-
-data/*.parquet
-.ruff_cache/
+replays/
+results/*.jsonl
+results/*.html
+stage4/output/pdf/
+stage3/confirm/free-*.jsonl

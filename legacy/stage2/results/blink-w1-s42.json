@@ -1,0 +1,35 @@
+{
+  "dataset": "BLINK-Benchmark/BLINK",
+  "config": "Relative_Depth",
+  "split": "val",
+  "adapter": "stage2/runs/w1-s42/adapter",
+  "data_sha256": "4cd1d5840a2f9e3ad86b310865bd44a29555344b0c6b67b36f9ab1c1029a4d1a",
+  "budget": 384,
+  "batch": 12,
+  "metrics": {
+    "direct": {
+      "n": 124,
+      "generations": 124,
+      "correct": 109,
+      "accuracy": 0.8790322580645161,
+      "invalid": 0,
+      "gold_a_rate": 0.5161290322580645,
+      "pred_a_rate": 0.5564516129032258,
+      "a_bias": 0.04032258064516129,
+      "majority_accuracy": 0.5161290322580645,
+      "mean_visual_tokens": 178.83870967741936
+    },
+    "blind": {
+      "n": 124,
+      "generations": 1,
+      "correct": 64,
+      "accuracy": 0.5161290322580645,
+      "invalid": 0,
+      "gold_a_rate": 0.5161290322580645,
+      "pred_a_rate": 1.0,
+      "a_bias": 0.4838709677419355,
+      "majority_accuracy": 0.5161290322580645,
+      "mean_visual_tokens": 0.0
+    }
+  }
+}
