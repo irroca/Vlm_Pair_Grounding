@@ -112,7 +112,7 @@ class Images:
         path = self.downloads / name
         path.parent.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(
-            "https://images.cocodataset.org/train2014/" + name, timeout=45
+            "http://images.cocodataset.org/train2014/" + name, timeout=45
         ) as response:
             data = response.read()
         with Image.open(BytesIO(data)) as image:
