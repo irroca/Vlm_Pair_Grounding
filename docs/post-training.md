@@ -21,11 +21,22 @@ The builder uses local training images first. New train2014 downloads must decod
 
 Each JSONL row identifies the source image and path, original dimensions, file and canonical mirrored RGB hashes, question, task, global XYXY boxes, label, split and question UID. The builder reserves evaluation identities before training and assigns each training image to one pool. Overlapping RefCOCO and RefCOCO+ IDs are assigned to one evaluation split with a seeded draw. These are balanced subsets, so their accuracies refer to the emitted manifests. The sampler alternates singles and pairs when available, cycling directions and same-category strata. Pair labels use box centers with a minimum separation of 20 normalized units along the queried axis.
 
+To refresh training with an existing evaluation suite, run this from the original working directory.
+
+```bash
+python scripts/prepare_v2_data.py --refcoco-dir "$REFCOCO_DIR" --out data/v2 \
+  --train-only --sft-size 4000 --rl-size 3000 --per-image 6 --seed 42
+```
+
+The refresh checks the split inventory, row identities and image file hashes. It reuses the recorded mirror-invariant RGB fingerprints without decoding evaluation images. It writes the two training JSONLs and updates training statistics in `manifest.json`. New full builds retain reservations for source images omitted by evaluation sampling. Older builds cover the emitted rows and gain evaluation JSONL checksums on their first successful refresh. Add `--download-missing` if the local training cache is too small.
+
+Each training image contributes up to six tasks by default. About 15% of pairs become two-choice direction questions with randomized option order. Only SFT retains internal crop targets for those questions. About 30% of the remaining RL pairs include an unverified hint. Swaps exchange the two roles and mirrors flip horizontal coordinates on x-axis questions. The original boxes and direction remain the targets.
+
 ## Protocol
 
 All predictions use original-image coordinates in [0,1000], including after zoom. A single-target completion contains `<boxes>[[x1,y1,x2,y2]]</boxes><answer>found</answer>`. Pair completions contain boxes in A, B order followed by the direction. Multiple choice requires only the answer letter inside the answer tag. An optional `<reason>` span can precede the action.
 
-Demonstrations are built on demand. Small targets below 3% area, crowded scenes and explicit coarse boxes trigger a crop. Synthetic requests expand the target outward to a 25-unit grid. Turn one can request `<zoom bbox="[100,100,200,200]"/>`. The environment expands the window, preserves its aspect ratio at 512 pixels on the long edge, and reports the actual crop extent using `restore_box`. The second request includes the original image as well as the crop. Both roles remain in the global frame even if one is outside the crop. A second zoom or malformed completion is a miss. Heuristic cropping retains a valid first answer if refinement fails.
+Demonstrations answer clear targets directly. A crop is demonstrated for a target below 4.5% area or 180 normalized units on either side, a same-category pair, an image with a long edge of at least 1500 pixels, a training counterfactual probe or an explicit coarse box. Synthetic requests expand the target outward to a 25-unit grid. Turn one can request `<zoom bbox="[100,100,200,200]"/>`. The environment expands the window, preserves its aspect ratio at 512 pixels on the long edge, and reports the actual crop extent using `restore_box`. The second request includes the original image as well as the crop. Both roles remain in the global frame even if one is outside the crop. A second zoom or malformed completion is a miss. Heuristic cropping retains a valid first answer if refinement fails.
 
 ## Train
 
@@ -52,7 +63,7 @@ SFT masks every token outside the assistant body and its terminating token after
 
 GRPO first merges SFT into the BF16 base, then attaches fresh LoRA weights. Disabling only that adapter gives the frozen merged SFT reference without allocating another model. Evaluating an RL adapter requires the same base and SFT checkpoint. Replay scores each turn's exact sampled IDs, including EOS, conditional on that turn's prompt and images. Temperature and forbidden vision tokens match sampling. Inner epochs reuse detached old log probabilities and the same reference. The clipped surrogate uses the smaller of the clipped and unclipped objectives. The token KL estimate is `exp(d) - 1 - d` for `d = log p_ref - log p_policy`. Each trajectory averages over its assistant tokens. DDP normalizes by the global active group count. All-flat attempts log `updated=false` and consume a step without advancing the scheduler.
 
-Default rewards weight format by 0.2, mean role localization and answer by 1 each and geometric consistency by 0.25. Every crop costs 0.05. Invalid trajectories receive only the applicable cost. Single-target correctness requires IoU at least 0.5. Pair correctness uses the requested direction, with box quality and consistency reported separately.
+Default rewards weight format by 0.2, mean role localization and answer by 1 each and geometric consistency by 0.25. A second turn costs 0.20. Invalid trajectories receive only the applicable cost. Single-target correctness requires IoU at least 0.5. Pair correctness uses the requested direction, with box quality and consistency reported separately.
 
 ## Evaluate and profile
 
@@ -76,6 +87,21 @@ second=$!
 wait "$first" && wait "$second" && \
   python scripts/merge_eval.py runs/gpu0.json runs/gpu1.json --out runs/eval.json
 ```
+
+To distribute a heavy variant, use zero-based `--shard IDX/N`. Each worker takes every Nth row after the per-manifest limit. For example, run this Bash block with an existing `runs/base.json` covering the same questions.
+
+```bash
+pids=()
+for i in 0 1 2 3; do
+  CUDA_VISIBLE_DEVICES=$i python scripts/eval_suite.py --variants highres \
+    --shard "$i/4" --out "runs/highres-$i.json" &
+  pids+=("$!")
+done
+for pid in "${pids[@]}"; do wait "$pid" || exit 1; done
+python scripts/merge_eval.py runs/base.json runs/highres-{0,1,2,3}.json --out runs/eval.json
+```
+
+Merge all shards of each variant together. The merger checks options and UID uniqueness, restores input order and recomputes paired statistics across the complete predictions.
 
 Reports include per-split and task slices, same-category pairs, CV-Bench shortcut conflicts, direction changes under reflection, both-view accuracy and the fraction of counterfactual answers matching the supplied hint. The latter can include incidental mistakes. Every UID counts, including malformed responses. Bootstrap draws resample whole sources within split and source stratum. Rescued and spoiled counts compare aligned questions.
 

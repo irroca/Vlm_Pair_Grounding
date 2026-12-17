@@ -1,4 +1,4 @@
-"""Combine independent eval_suite reports with paired comparisons to one baseline."""
+"""Merge disjoint prediction shards and variants with paired comparisons to one baseline."""
 
 import argparse
 import tomllib
@@ -10,7 +10,9 @@ from vlm_grounding.utils.io import read_json, write_json
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs", nargs="+", type=Path)
+    parser.add_argument(
+        "inputs", nargs="+", type=Path, help="Reports including every shard of each variant"
+    )
     parser.add_argument("--baseline", default="base")
     parser.add_argument("--config", type=Path, default=Path("configs/eval_suite.toml"))
     parser.add_argument("--out", required=True, type=Path)

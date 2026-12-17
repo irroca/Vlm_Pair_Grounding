@@ -154,14 +154,43 @@ def summarize(rows, baseline=None, *, repetitions=5000, seed=42):
     return report
 
 
+def combine_shards(name, parts):
+    result = parts[0].copy()
+    rows = []
+    seen = set()
+    for part in parts:
+        if part.get("options") != result.get("options"):
+            raise ValueError(f"Incompatible options for {name}")
+        for row in part["predictions"]:
+            if row["uid"] in seen:
+                raise ValueError(f"Duplicate evaluation ID for {name}: {row['uid']}")
+            seen.add(row["uid"])
+            rows.append(row)
+
+    if any("shard" in part for part in parts):
+        # Restore the exact input order so seeded source resampling matches a single job.
+        n = len(parts)
+        indices = set()
+        for part in parts:
+            i, total = part.get("shard", (-1, 0))
+            if total != n or not 0 <= i < n or i in indices:
+                raise ValueError(f"Incomplete or inconsistent shards for {name}")
+            indices.add(i)
+            if len(part["predictions"]) != len(range(i, len(rows), n)):
+                raise ValueError(f"Unexpected shard size for {name}")
+            rows[i::n] = part["predictions"]
+        del result["shard"]
+    result["predictions"] = rows
+    return result
+
+
 def merge(reports, baseline="base", **bootstrap):
     """Recompute every comparison from predictions, ignoring each job's local baseline."""
-    variants = {}
+    groups = defaultdict(list)
     for report in reports:
         for name, result in report.items():
-            if name in variants:
-                raise ValueError(f"Duplicate variant {name}")
-            variants[name] = result
+            groups[name].append(result)
+    variants = {name: combine_shards(name, parts) for name, parts in groups.items()}
     if baseline not in variants:
         raise ValueError(f"Missing baseline variant {baseline}")
     first = variants.pop(baseline)
@@ -186,6 +215,16 @@ def load_generator(opts):
     )
 
 
+def parse_shard(value):
+    try:
+        index, total = map(int, value.split("/"))
+        if 0 <= index < total:
+            return index, total
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("Expected IDX/N with 0 <= IDX < N")
+
+
 def arguments(argv, latency=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/eval_suite.toml"))
@@ -197,6 +236,12 @@ def arguments(argv, latency=False):
         parser.add_argument("--warmup", type=int, default=3)
     else:
         parser.add_argument("--batch-size", type=int, default=4)
+        parser.add_argument(
+            "--shard",
+            type=parse_shard,
+            metavar="IDX/N",
+            help="Take every Nth row starting at IDX after applying --limit",
+        )
     args = parser.parse_args(argv)
     cfg = tomllib.loads(args.config.read_text())
     rows = []
@@ -205,6 +250,9 @@ def arguments(argv, latency=False):
         if not part:
             raise ValueError(f"Empty manifest {path}")
         rows.extend(part[: args.limit])
+    if not latency and args.shard:
+        index, total = args.shard
+        rows = rows[index::total]
     if not rows:
         parser.error("No evaluation rows")
     args.out.parent.mkdir(parents=True, exist_ok=True)

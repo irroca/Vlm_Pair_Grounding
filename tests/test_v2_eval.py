@@ -1,5 +1,7 @@
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 
 from PIL import Image
@@ -12,6 +14,98 @@ from vlm_grounding.utils.io import read_json, write_jsonl
 
 
 class EvalTests(unittest.TestCase):
+    def test_merge_disjoint_uids_checks_options_and_rejects_overlap(self):
+        def shard(ids, mode="single_pass"):
+            rows = [
+                dict(
+                    uid=i,
+                    image_id=i,
+                    split="val",
+                    task="vqa",
+                    correct=True,
+                    error="correct",
+                    zoomed=False,
+                )
+                for i in ids
+            ]
+            return {"base": dict(options=dict(mode=mode), predictions=rows)}
+
+        first = shard("ab")
+        merged = suite.merge([first, shard("cd")], repetitions=10)
+        self.assertEqual(merged["base"]["metrics"]["all"]["n"], 4)
+        self.assertEqual(len(first["base"]["predictions"]), 2)
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            suite.merge([first, shard("bc")])
+        with self.assertRaisesRegex(ValueError, "options"):
+            suite.merge([first, shard("cd", "highres")])
+
+    def test_shards_restore_unsharded_bootstrap_across_manifests(self):
+        from scripts import merge_eval
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            image = root / "test.png"
+            Image.new("RGB", (64, 64)).save(image)
+            cfg = root / "cfg.toml"
+            cfg.write_text(
+                '[bootstrap]\nrepetitions=30\n[variants.base]\nmode="single_pass"\n'
+                '[variants.highres]\nmode="highres"\n'
+            )
+            args = ["--config", str(cfg), "--limit", "5", "--manifests"]
+            for split in ("val", "testA"):
+                path = root / f"{split}.jsonl"
+                args.append(str(path))
+                write_jsonl(
+                    path,
+                    [
+                        dict(
+                            uid=f"{split}/{i}",
+                            image_id=i // 2,
+                            split=split,
+                            task="vqa",
+                            answer="AB"[i % 2],
+                            labels="AB",
+                            question="Which?",
+                            boxes=[],
+                            image_path=str(image),
+                        )
+                        for i in range(7)
+                    ],
+                )
+
+            def factory(opts):
+                answer = "A" if opts["mode"] == "highres" else "B"
+                return lambda requests: [Completion(f"<answer>{answer}</answer>") for _ in requests]
+
+            full = root / "full.json"
+            eval_suite.main([*args, "--out", str(full)], factory=factory)
+            expected = read_json(full)
+            paths = []
+            for variant, n in [("highres", 4), ("base", 2)]:
+                for i in reversed(range(n)):
+                    path = str(root / f"{variant}-{i}.json")
+                    paths.append(path)
+                    eval_suite.main(
+                        [*args, "--out", path, "--variants", variant, "--shard", f"{i}/{n}"],
+                        factory=factory,
+                    )
+                    self.assertEqual(
+                        read_json(path)[variant]["predictions"],
+                        expected[variant]["predictions"][i::n],
+                    )
+            merged = root / "merged.json"
+            merge_eval.main(["--config", str(cfg), "--out", str(merged), *paths])
+            self.assertEqual(read_json(merged), expected)
+            with self.assertRaises(ValueError):
+                suite.merge([read_json(paths[-1])])
+            for spec in ("0", "1/1", "-1/2", "0/0", "0/2/4"):
+                with (
+                    self.subTest(spec=spec),
+                    redirect_stderr(StringIO()),
+                    self.assertRaises(SystemExit),
+                ):
+                    suite.arguments([*args, "--out", str(merged), f"--shard={spec}"])
+
     def test_mirror_hint_and_transitions(self):
         rows = diagnostics(
             dict(gt_a=[0, 0, 100, 100], gt_b=[700, 0, 900, 100], a="cat", b="dog", group="far")

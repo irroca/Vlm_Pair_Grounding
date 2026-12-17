@@ -6,6 +6,8 @@ from ..data.builders import direction
 from ..data.trajectories import Prediction, parse
 from ..geometry import giou, iou, valid_box
 
+ZOOM_PENALTY = 0.20
+
 
 def final(row, turns):
     if len(turns) == 2 and not isinstance(parse(row, turns[0]), list):
@@ -40,11 +42,11 @@ def consistency_reward(row, pred):
     )
 
 
-def efficiency_reward(zoomed, zoom_penalty=0.05):
+def efficiency_reward(zoomed, zoom_penalty=ZOOM_PENALTY):
     return -zoom_penalty if zoomed else 0.0
 
 
-def score(row, turns, zoom_penalty=0.05, weights=None):
+def score(row, turns, zoom_penalty=ZOOM_PENALTY, weights=None):
     pred = final(row, turns)
     loc = (
         mean(localization_reward(a, b) for a, b in zip(row["boxes"], pred.boxes, strict=True))

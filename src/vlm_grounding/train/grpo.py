@@ -68,7 +68,7 @@ def collect(trainer):
     from ..data.trajectories import open_image
     from ..inference.active_zoom import run_batch
     from ..models import qwen3vl
-    from .rewards import score
+    from .rewards import ZOOM_PENALTY, score
 
     c = trainer.options
     sample = qwen3vl.generator(
@@ -91,7 +91,10 @@ def collect(trainer):
                 group.extend(run_batch([row] * n, [image] * n, sample, c["mode"]))
             scores = [
                 score(
-                    row, [t.text for t in run.turns], c.get("zoom_penalty", 0.05), c.get("weights")
+                    row,
+                    [t.text for t in run.turns],
+                    c.get("zoom_penalty", ZOOM_PENALTY),
+                    c.get("weights"),
                 )
                 for run in group
             ]

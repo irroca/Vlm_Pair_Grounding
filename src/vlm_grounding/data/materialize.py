@@ -2,6 +2,7 @@
 
 import base64
 import random
+import re
 import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -172,7 +173,7 @@ def benchmarks(out, external_dir, fetch):
             yield "hr-" + version, str(r.get("index", "")), r, r["image"]
 
 
-def balanced(rows, n, rng):
+def balanced(rows, n, rng, *, shuffle_groups=False):
     """Alternate singles and pairs, cycling directions and crowded strata."""
     buckets = defaultdict(list)
     for r in rows:
@@ -182,6 +183,8 @@ def balanced(rows, n, rng):
 
     def cycle(task):
         groups = [buckets[k] for k in sorted(buckets) if k[0] == task]
+        if shuffle_groups:
+            rng.shuffle(groups)
         while any(groups):
             for g in groups:
                 if g:
@@ -193,6 +196,105 @@ def balanced(rows, n, rng):
         if len(result) >= n:
             break
     return result[:n]
+
+
+def training_mix(rows, split, rng):
+    """Replace selected pairs in place without changing the source or task budget."""
+    pairs = [i for i, row in enumerate(rows) if row["task"] == "pair"]
+    rng.shuffle(pairs)
+    n = round(0.15 * len(pairs))
+    for i in pairs[:n]:
+        rows[i] = builders.pair_vqa(rows[i], rng, keep_focus=split == "sft")
+    if split != "rl":
+        return
+
+    pairs = pairs[n:]
+    count = round(0.30 * len(pairs))
+    # Horizontal reflection only contradicts x-axis answers. Use swaps for any shortfall.
+    mirrors = [i for i in pairs if rows[i]["axis"] == "x"][: count // 2]
+    selected = set(mirrors)
+    swaps = [i for i in pairs if i not in selected][: count - len(mirrors)]
+    augmented = [
+        builders.counterfactual(rows[i], mirror=i in selected)
+        for group in zip_longest(swaps, mirrors)
+        for i in group
+        if i is not None
+    ]
+    for i, row in zip(sorted(swaps + mirrors), augmented, strict=True):
+        rows[i] = row
+
+
+def omitted_identities(splits, reserved_ids, ownership):
+    emitted = {
+        (key, row[field])
+        for rows in splits.values()
+        for row in rows
+        for key, field in (("id", "image_id"), ("sha256", "sha256"), ("rgb", "rgb"))
+    }
+    reserved = set(ownership) | {("id", i) for i in reserved_ids}
+    missing = defaultdict(list)
+    for key, value in sorted(reserved - emitted, key=str):
+        missing[key].append(value)
+    return dict(missing)
+
+
+def reserve_frozen(out, report, ownership, workers):
+    """Check the frozen split inventory and image bytes without decoding benchmark pixels."""
+    counts = report.get("counts", {})
+    names = counts.keys() - {"sft", "rl"}
+    files = {p.stem for p in out.glob("*.jsonl")} - {"sft", "rl"}
+    if not names:
+        raise ValueError("No frozen evaluation splits in manifest.json")
+    if names != files:
+        raise ValueError(f"Missing or unlisted evaluation splits: {sorted(names ^ files)}")
+    digests = report.get("evaluation_sha256")
+    if digests is not None and names != digests.keys():
+        raise ValueError("Incomplete evaluation manifest checksums")
+
+    images = {}
+    verified = {}
+    for name in sorted(names):
+        path = out / f"{name}.jsonl"
+        verified[name] = sha256_file(path)
+        if digests is not None and verified[name] != digests[name]:
+            raise ValueError(f"Evaluation manifest SHA mismatch for {name}")
+        n = 0
+        for row in read_jsonl(path):
+            i = row.get("image_id")
+            if isinstance(i, str) and i.isdecimal():
+                i = int(i)
+            sha, rgb = row.get("sha256"), row.get("rgb")
+            if (
+                row.get("split") != name
+                or row.get("uid") != f"{name}/{n}"
+                or type(i) not in (int, str)
+                or i == ""
+                or not row.get("image_path")
+                or not all(
+                    isinstance(h, str) and re.fullmatch("[0-9a-f]{64}", h) for h in (sha, rgb)
+                )
+            ):
+                raise ValueError(f"Invalid frozen identity in {path} at row {n}")
+            for key in (("id", i), ("sha256", sha), ("rgb", rgb)):
+                if ownership.setdefault(key, name) != name:
+                    raise ValueError(f"Overlapping evaluation {key[0]} in {name}")
+            if images.setdefault(row["image_path"], (sha, rgb)) != (sha, rgb):
+                raise ValueError(f"Inconsistent fingerprints for {row['image_path']}")
+            n += 1
+        if not n or n != counts[name]:
+            raise ValueError(f"Unexpected row count for {name}")
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for path, actual in zip(images, pool.map(sha256_file, images), strict=True):
+            if actual != images[path][0]:
+                raise ValueError(f"Evaluation image SHA mismatch for {path}")
+
+    # Older v2 manifests only record identities for the emitted rows.
+    report["evaluation_sha256"] = verified
+    for field, values in report.get("reserved", {}).items():
+        for value in values:
+            ownership[field, value] = "evaluation"
+    return {value for field, value in ownership if field == "id"}
 
 
 def prepare(
@@ -210,7 +312,11 @@ def prepare(
     rl_size=3000,
     eval_size=1000,
     seed=42,
+    per_image=6,
+    train_only=False,
 ):
+    if per_image < 1:
+        raise ValueError("per_image must be positive")
     pins = read_json(train_hashes) if train_hashes else {}
     rng = random.Random(seed)
     images = Images(refcoco_dir, out, extra_zips=image_zips)
@@ -249,36 +355,6 @@ def prepare(
             rgb=keys["rgb"],
         )
 
-    reserved_ids = set()
-    if diagnostic_dir:
-        for name in ("val", "heldout"):
-            path = diagnostic_dir / f"{name}.jsonl"
-            if not path.exists():
-                continue
-            for r in read_jsonl(path):
-                split = "diagnostic-" + name
-                reserved_ids.add(int(r["id"]))
-                local = diagnostic_dir / "images" / f"{r['id']}.jpg"
-                data = local.read_bytes() if local.exists() else images.read(int(r["id"]), r)
-                meta = reserve(split, int(r["id"]), data, r)
-                if meta:
-                    splits[split].extend(dict(meta, **q) for q in builders.diagnostics(r))
-    hr_refs = {}
-    for split, key, r, image in benchmarks(out, external_dir, fetch_benchmarks):
-        if isinstance(image, str) and image.isdecimal() and split.startswith("hr-"):
-            meta = hr_refs[split, image]
-        else:
-            if not image:
-                raise ValueError(f"Missing benchmark image for {split}/{key}")
-            data = images.read(0, {"image": image})
-            identity = sha256_bytes(data) if split.startswith("hr-") else key
-            meta = reserve(split, f"{split}/{identity}", data)
-        if split.startswith("hr-"):
-            hr_refs[split, key] = meta
-        if meta:
-            splits[split].append(dict(meta, **builders.vqa(r)))
-
-    names = ["val", "testA", "testB", "plus-testA", "plus-testB"]
     columns = [
         "image_id",
         "image_info",
@@ -307,59 +383,103 @@ def prepare(
             raise ValueError(f"SHA mismatch for COCO {i}")
         return data
 
-    # Draw once per image, independently of how many expressions each split contains.
-    candidates = defaultdict(dict)
-    for name in names:
-        groups = {}
-        for row in parquet(refcoco_dir / f"{name}.parquet", columns):
-            add_reference(groups, coco_id(row), row)
-        for i, group in groups.items():
-            candidates[i][name] = group
-    pending = {}
-    for i, options in candidates.items():
-        chosen = rng.choice(list(options))
-        if i in reserved_ids:
-            excluded[chosen + "/id"] += 1
-        else:
-            pending[i] = (chosen, *options[chosen])
-        for name in options:
-            if name != chosen:
-                excluded[name + "/shared_id"] += 1
-    reserved_ids.update(candidates)
-    del candidates
+    manifest = out / "manifest.json"
+    if train_only:
+        report = read_json(manifest)
+        reserved_ids = reserve_frozen(out, report, ownership, workers)
+        excluded.update({k: v for k, v in report["excluded"].items() if not k.startswith("train/")})
+    else:
+        report = dict(counts={}, sources={}, tasks={}, seed=seed, evaluation_sha256={})
+        reserved_ids = set()
+        if diagnostic_dir:
+            for name in ("val", "heldout"):
+                path = diagnostic_dir / f"{name}.jsonl"
+                if not path.exists():
+                    continue
+                for r in read_jsonl(path):
+                    split = "diagnostic-" + name
+                    reserved_ids.add(int(r["id"]))
+                    local = diagnostic_dir / "images" / f"{r['id']}.jpg"
+                    data = local.read_bytes() if local.exists() else images.read(int(r["id"]), r)
+                    meta = reserve(split, int(r["id"]), data, r)
+                    if meta:
+                        splits[split].extend(dict(meta, **q) for q in builders.diagnostics(r))
+        hr_refs = {}
+        for split, key, r, image in benchmarks(out, external_dir, fetch_benchmarks):
+            if isinstance(image, str) and image.isdecimal() and split.startswith("hr-"):
+                meta = hr_refs[split, image]
+            else:
+                if not image:
+                    raise ValueError(f"Missing benchmark image for {split}/{key}")
+                data = images.read(0, {"image": image})
+                identity = sha256_bytes(data) if split.startswith("hr-") else key
+                meta = reserve(split, f"{split}/{identity}", data)
+            if split.startswith("hr-"):
+                hr_refs[split, key] = meta
+            if meta:
+                splits[split].append(dict(meta, **builders.vqa(r)))
 
-    def emit(i, data):
-        name, source, rows = pending.pop(i)
-        meta = reserve(name, i, data, source.get("image_info"))
-        if meta:
-            splits[name].extend(group_tasks(rows, meta))
+        names = ["val", "testA", "testB", "plus-testA", "plus-testB"]
+        # Draw once per image, independently of how many expressions each split contains.
+        candidates = defaultdict(dict)
+        for name in names:
+            groups = {}
+            for row in parquet(refcoco_dir / f"{name}.parquet", columns):
+                add_reference(groups, coco_id(row), row)
+            for i, group in groups.items():
+                candidates[i][name] = group
+        pending = {}
+        for i, options in candidates.items():
+            chosen = rng.choice(list(options))
+            if i in reserved_ids:
+                excluded[chosen + "/id"] += 1
+            else:
+                pending[i] = (chosen, *options[chosen])
+            for name in options:
+                if name != chosen:
+                    excluded[name + "/shared_id"] += 1
+        reserved_ids.update(candidates)
+        del candidates
 
-    # A nested test split can supply the image for a winning flat split. Stream
-    # bytes separately so only annotations need to stay resident across splits.
-    for name in names:
-        for row in parquet(refcoco_dir / f"{name}.parquet", ["image_id", "image_info", "image"]):
-            i = coco_id(row)
-            if i in pending and (data := images.embedded(row.get("image"))):
-                emit(i, data)
-    for i in list(pending):
-        emit(i, load(i, pending[i][1], download_missing))
-    for name in names:
-        if name in splits:
-            splits[name] = balanced(splits[name], eval_size, rng)
+        def emit(i, data):
+            name, source, rows = pending.pop(i)
+            meta = reserve(name, i, data, source.get("image_info"))
+            if meta:
+                splits[name].extend(group_tasks(rows, meta))
 
+        # A nested test split can supply the image for a winning flat split. Stream
+        # bytes separately so only annotations need to stay resident across splits.
+        for name in names:
+            for row in parquet(
+                refcoco_dir / f"{name}.parquet", ["image_id", "image_info", "image"]
+            ):
+                i = coco_id(row)
+                if i in pending and (data := images.embedded(row.get("image"))):
+                    emit(i, data)
+        for i in list(pending):
+            emit(i, load(i, pending[i][1], download_missing))
+        for name in names:
+            if name in splits:
+                splits[name] = balanced(splits[name], eval_size, rng)
+
+        # Balancing omits some images. Retain their identities for future train-only runs.
+        report["reserved"] = omitted_identities(splits, reserved_ids, ownership)
+
+    # Keep the training draw independent of the number of evaluation sources.
+    rng = random.Random(seed)
     groups = {}
     source = refcoco_dir / "train.json"
     if source.exists():
         for row in read_json(source):
-            add_reference(groups, int(row["id"]), row)
+            if row.get("split", "train") in ("train", "train2014"):
+                add_reference(groups, int(row["id"]), row)
     for row in parquet(refcoco_dir / "train.parquet", [*columns, "image"]):
-        if row.get("split", "train") == "train":
+        if row.get("split", "train") in ("train", "train2014"):
             add_reference(groups, coco_id(row), row)
     ids = [i for i, (_, rows) in groups.items() if rows]
     rng.shuffle(ids)
     pools = {"sft": [], "rl": []}
     sizes = {"sft": sft_size, "rl": rl_size}
-    per_image = 12
 
     def consume(ids, online):
         missing = []
@@ -396,7 +516,8 @@ def prepare(
                         (k for k in pools if len(pools[k]) < sizes[k]),
                         key=lambda k: len(pools[k]) / sizes[k],
                     )
-                    pools[dest].extend(balanced(group_tasks(rows, meta, rng), per_image, rng))
+                    tasks = group_tasks(rows, meta, rng)
+                    pools[dest].extend(balanced(tasks, per_image, rng, shuffle_groups=True))
 
     available = [i for i in ids if i not in reserved_ids]
     excluded["train/id"] = len(ids) - len(available)
@@ -406,11 +527,15 @@ def prepare(
         consume(missing, True)
     for name, rows in pools.items():
         splits[name] = balanced(rows, sizes[name], rng)
-    report = dict(
-        counts={}, sources={}, tasks={}, excluded=dict(excluded), seed=seed, requested=sizes
-    )
-    if (out / "manifest.json").exists():
-        missing = set(read_json(out / "manifest.json")["counts"]) - splits.keys()
+        training_mix(splits[name], name, rng)
+    report.update(excluded=dict(excluded), requested=sizes, train_seed=seed)
+    if train_only:
+        if any(len(splits[k]) < n for k, n in sizes.items()):
+            raise ValueError(
+                "Insufficient training data. Check source coverage or use --download-missing."
+            )
+    elif manifest.exists():
+        missing = set(read_json(manifest)["counts"]) - splits.keys()
         if missing:
             raise ValueError(
                 f"Rebuild would leave stale splits {sorted(missing)}. Use a new output directory."
@@ -421,6 +546,9 @@ def prepare(
         report["counts"][split] = len(rows)
         report["sources"][split] = len({r["image_id"] for r in rows})
         report["tasks"][split] = dict(Counter(r["task"] for r in rows))
-        write_jsonl(out / f"{split}.jsonl", rows)
-    write_json(out / "manifest.json", report)
+        path = out / f"{split}.jsonl"
+        write_jsonl(path, rows)
+        if split not in sizes:
+            report["evaluation_sha256"][split] = sha256_file(path)
+    write_json(manifest, report)
     return report

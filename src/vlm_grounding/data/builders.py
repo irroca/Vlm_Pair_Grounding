@@ -110,6 +110,34 @@ def tasks(refs: list) -> list[dict]:
     return singles + pairs
 
 
+def pair_vqa(row, rng, *, keep_focus):
+    choices = ["left", "right"] if row["axis"] == "x" else ["above", "below"]
+    rng.shuffle(choices)
+    result = dict(
+        row,
+        task="vqa",
+        question=f"{row['question']}\n(A) {choices[0]}\n(B) {choices[1]}",
+        labels="AB",
+        answer="AB"[choices.index(row["answer"])],
+        boxes=[],
+    )
+    if keep_focus:
+        result["focus_boxes"] = row["boxes"]
+    return result
+
+
+def counterfactual(row, *, mirror):
+    boxes = row["boxes"]
+    hint = list(map(flip_box, boxes)) if mirror else boxes[::-1]
+    return dict(
+        row,
+        probe="cf_mirror" if mirror else "cf_swap",
+        question=row["question"]
+        + f" Unverified A, B coordinates {json.dumps(hint)}. Check against the image.",
+        hint_answer=direction(*hint, row["axis"]),
+    )
+
+
 def diagnostics(row):
     result = []
     for flip in (False, True):

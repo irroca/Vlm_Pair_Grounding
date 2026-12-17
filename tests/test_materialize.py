@@ -56,6 +56,18 @@ class MaterializationTests(unittest.TestCase):
     def rows(self, name):
         return list(read_jsonl(self.out / f"{name}.jsonl"))
 
+    def test_train_only_keeps_reservations_outside_balanced_eval_subset(self):
+        self.parquet("val", [dict(flat(i), image=jpeg(i)) for i in (1, 2)])
+        materialize.prepare(self.root, self.out, eval_size=1)
+        (used,) = self.rows("val")
+        unused = 3 - used["image_id"]
+        (self.root / "val.parquet").unlink()
+        self.parquet("train", [flat(i) for i in (unused, 3, 4)])
+        for i, source in [(unused, 5), (3, unused), (4, 4)]:
+            (self.root / f"images/{i}.jpg").write_bytes(jpeg(source))
+        materialize.prepare(self.root, self.out, train_only=True, sft_size=1, rl_size=0)
+        self.assertEqual([r["image_id"] for r in self.rows("sft")], [4])
+
     def test_flat_shared_ids_draw_once_per_image_and_reuse_embedded_bytes(self):
         nested = [
             dict(

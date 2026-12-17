@@ -38,7 +38,7 @@ class RewardTests(unittest.TestCase):
         s = rewards.score(PAIR, [ZOOM, FINAL])
         self.assertEqual(
             [s[k] for k in ["reward_loc", "reward_ans", "reward_consist", "reward_eff"]],
-            [1, 1, 1, -0.05],
+            [1, 1, 1, -0.20],
         )
         self.assertEqual(
             rewards.score(PAIR, [FINAL.replace("above", "below")])["reward_consist"], 0
@@ -53,3 +53,14 @@ class RewardTests(unittest.TestCase):
             ],
             1,
         )
+
+    def test_only_the_second_turn_costs_vqa_reward(self):
+        row = dict(task="vqa", labels="AB", answer="A", boxes=[])
+        answer = "<answer>A</answer>"
+        direct = rewards.score(row, [answer])
+        self.assertEqual(direct["reward_eff"], 0)
+        self.assertEqual(direct["reward_total"], 1.2)
+        self.assertEqual(rewards.score(row, [ZOOM])["reward_total"], 0)
+        self.assertEqual(rewards.score(row, [ZOOM, answer])["reward_total"], 1.0)
+        self.assertEqual(rewards.score(row, [ZOOM, "bad"])["reward_total"], -0.20)
+        self.assertEqual(rewards.score(row, [ZOOM, answer], 0.1)["reward_eff"], -0.1)

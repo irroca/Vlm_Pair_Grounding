@@ -1,6 +1,8 @@
 import json
 import tempfile
 import unittest
+from collections import Counter
+from contextlib import redirect_stdout
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -8,7 +10,7 @@ from zipfile import ZipFile
 from PIL import Image, ImageOps
 
 from vlm_grounding.data import builders, materialize
-from vlm_grounding.utils.io import read_jsonl
+from vlm_grounding.utils.io import read_json, read_jsonl, write_json, write_jsonl
 
 
 def picture(color):
@@ -28,6 +30,161 @@ def record(i):
 
 
 class DataTests(unittest.TestCase):
+    def test_train_only_requires_existing_evaluation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "out"
+            for counts in (None, {"sft": 0, "rl": 0}, {"val": 1}):
+                if counts is not None:
+                    out.mkdir(exist_ok=True)
+                    write_json(out / "manifest.json", dict(counts=counts))
+                with (
+                    self.subTest(counts=counts),
+                    self.assertRaises((ValueError, FileNotFoundError)),
+                ):
+                    materialize.prepare(root, out, train_only=True)
+
+    def test_train_only_reserves_frozen_ids_files_and_mirrored_pixels(self):
+        from scripts import prepare_v2_data
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "out"
+            (root / "images").mkdir()
+            data = picture("red")
+            (root / "images/1.jpg").write_bytes(data)
+            (root / "images/2.jpg").write_bytes(data)
+            ImageOps.mirror(Image.open(BytesIO(data))).save(root / "images/3.jpg", "PNG")
+            for i in (4, 5):
+                (root / f"images/{i}.jpg").write_bytes(picture((i, 2, 3)))
+            write_jsonl(
+                root / "val.jsonl",
+                [
+                    dict(
+                        id=1,
+                        width=100,
+                        height=50,
+                        a="coat",
+                        b="hat",
+                        gt_a=[0, 0, 200, 200],
+                        gt_b=[400, 0, 600, 200],
+                        group="near",
+                    )
+                ],
+            )
+            materialize.prepare(root, out, diagnostic_dir=root, sft_size=0, rl_size=0)
+            frozen = out / "diagnostic-val.jsonl"
+            before = frozen.read_bytes()
+            timestamp = frozen.stat().st_mtime_ns
+            (root / "val.jsonl").unlink()
+            (root / "images/1.jpg").write_bytes(picture("green"))
+            write_json(root / "train.json", [record(i) for i in range(1, 6)])
+            args = ["--refcoco-dir", str(root), "--out", str(out)]
+            with redirect_stdout(None):
+                prepare_v2_data.main([*args, "--sft-size", "6", "--rl-size", "6", "--train-only"])
+            self.assertEqual((frozen.read_bytes(), frozen.stat().st_mtime_ns), (before, timestamp))
+            report = read_json(out / "manifest.json")
+            self.assertEqual(report["counts"], {"sft": 6, "rl": 6, "diagnostic-val": 6})
+            self.assertEqual(
+                {r["image_id"] for k in ("sft", "rl") for r in read_jsonl(out / f"{k}.jsonl")},
+                {4, 5},
+            )
+            old_train = (out / "sft.jsonl").read_bytes()
+            rows = list(read_jsonl(frozen))
+            # Existing server manifests predate split checksums and extra reservations.
+            report.pop("evaluation_sha256")
+            report.pop("reserved")
+            write_json(out / "manifest.json", report)
+            for invalid in [
+                rows[:-1],
+                [dict(r, rgb="") for r in rows],
+                [dict(r, split="testA") for r in rows],
+            ]:
+                write_jsonl(frozen, invalid)
+                with self.assertRaises(ValueError):
+                    materialize.prepare(root, out, train_only=True, sft_size=1, rl_size=1)
+            frozen.write_bytes(before)
+            materialize.prepare(root, out, train_only=True, sft_size=6, rl_size=6)
+            self.assertIn("evaluation_sha256", read_json(out / "manifest.json"))
+            write_jsonl(frozen, [dict(r, question="changed") for r in rows])
+            with self.assertRaisesRegex(ValueError, "SHA"):
+                materialize.prepare(root, out, train_only=True, sft_size=1, rl_size=1)
+            frozen.write_bytes(before)
+            with self.assertRaises(ValueError):
+                materialize.prepare(root, out, train_only=True, sft_size=100, rl_size=100)
+            Path(rows[0]["image_path"]).write_bytes(picture("blue"))
+            with self.assertRaises(ValueError):
+                materialize.prepare(root, out, train_only=True, sft_size=1, rl_size=1)
+            self.assertEqual((out / "sft.jsonl").read_bytes(), old_train)
+
+    def test_training_mix_is_capped_repeatable_and_keeps_the_true_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "out"
+            (root / "images").mkdir()
+            records = []
+            for i in range(1, 41):
+                (root / f"images/{i}.jpg").write_bytes(picture((i, 2, 3)))
+                r = record(i)
+                r["boxes"].append([12, 2, 0.4, 0.05, 0.5, 0.15])
+                r["queries"].append(["dog", 2])
+                records.append(r)
+            (root / "train.json").write_text(json.dumps(records))
+            materialize.prepare(root, out, sft_size=120, rl_size=120)
+            gold = {
+                r["question"]: r for r in builders.tasks(builders.references(records[0], 100, 50))
+            }
+            for split in ("sft", "rl"):
+                rows = list(read_jsonl(out / f"{split}.jsonl"))
+                self.assertEqual(len(rows), 120)
+                with self.subTest(split=split):
+                    self.assertEqual(max(Counter(r["image_id"] for r in rows).values()), 6)
+                vqa = [r for r in rows if r["task"] == "vqa"]
+                with self.subTest(split=split):
+                    self.assertEqual(len(vqa), 9)
+                for r in vqa:
+                    question, a, b = r["question"].splitlines()
+                    original = gold[question]
+                    self.assertEqual((r["labels"], r["boxes"]), ("AB", []))
+                    self.assertIn(f"({r['answer']}) {original['answer']}", [a, b])
+                    self.assertEqual(
+                        r.get("focus_boxes"), original["boxes"] if split == "sft" else None
+                    )
+                hints = [r for r in rows if "Unverified" in r["question"]]
+                with self.subTest(split=split):
+                    self.assertEqual(len(hints), 15 if split == "rl" else 0)
+                for j, r in enumerate(hints):
+                    self.assertEqual(r["task"], "pair")
+                    original = gold[r["question"].split(" Unverified")[0]]
+                    self.assertEqual(r["boxes"], original["boxes"])
+                    self.assertEqual(r["answer"], original["answer"])
+                    self.assertNotEqual(r["hint_answer"], r["answer"])
+                    self.assertEqual(r["probe"], ("cf_swap", "cf_mirror")[j % 2])
+                    hint = (
+                        original["boxes"][::-1]
+                        if j % 2 == 0
+                        else [
+                            [1000 - x2, y1, 1000 - x1, y2] for x1, y1, x2, y2 in original["boxes"]
+                        ]
+                    )
+                    self.assertEqual(
+                        r["question"],
+                        original["question"]
+                        + f" Unverified A, B coordinates {json.dumps(hint)}. Check against the image.",
+                    )
+            before = (out / "rl.jsonl").read_bytes()
+            materialize.prepare(root, out, sft_size=120, rl_size=120, workers=1)
+            self.assertEqual((out / "rl.jsonl").read_bytes(), before)
+
+    def test_training_json_does_not_import_other_splits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "images").mkdir()
+            (root / "images/1.jpg").write_bytes(picture("red"))
+            (root / "train.json").write_text(json.dumps([dict(record(1), split="val")]))
+            report = materialize.prepare(root, root / "out", sft_size=0, rl_size=6)
+            self.assertEqual(report["counts"]["rl"], 0)
+
     def test_formats_same_class_and_axes(self):
         expected = [100, 200, 300, 400]
         for row in [

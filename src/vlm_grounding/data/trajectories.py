@@ -110,20 +110,39 @@ def small(box):
     return box is not None and (box[2] - box[0]) * (box[3] - box[1]) < 30000
 
 
+def demonstration_crop(row, image):
+    if coarse := row.get("coarse_box"):
+        return coarse
+    boxes = row.get("focus_boxes") if row["task"] == "vqa" else row["boxes"]
+    if not boxes:
+        return None
+    min_area = min((x2 - x1) * (y2 - y1) / 1_000_000 for x1, y1, x2, y2 in boxes)
+    min_side = min(min(x2 - x1, y2 - y1) for x1, y1, x2, y2 in boxes)
+    if not (
+        max(image.size) >= 1500
+        or min_area < 0.045
+        or min_side < 180
+        or row.get("same_category")
+        or row.get("probe") in ("cf_swap", "cf_mirror", "cf_jitter")
+    ):
+        return None
+    box = smallest(boxes)
+    if min_area >= 0.045 and min_side < 180:
+        box = min(boxes, key=lambda b: min(b[2] - b[0], b[3] - b[1]))
+    # Perturb outward to a 25-unit lattice without excluding the target.
+    return [int(v // 25 * 25 if j < 2 else -(-v // 25) * 25) for j, v in enumerate(box)]
+
+
 def demonstrate(row, image):
     dialogue = start(row, image, True)
     boxes = row["boxes"]
-    box = row.get("coarse_box") or smallest(boxes)
-    if box and (small(box) or row.get("crowded") or row.get("coarse_box")):
-        if not row.get("coarse_box"):
-            # Perturb outward to a 25-unit lattice without excluding the target.
-            box = [int(v // 25 * 25 if j < 2 else -(-v // 25) * 25) for j, v in enumerate(box)]
+    if box := demonstration_crop(row, image):
         first = (
             f'<reason>Inspect the target region closely.</reason><zoom bbox="{json.dumps(box)}"/>'
         )
         dialogue, _ = observe(dialogue, first, box)
-    text = ""
-    if boxes:
+    text = f"<boxes>{json.dumps(boxes)}</boxes>" if boxes else ""
+    if boxes and (box or len(boxes) == 1):
         if len(boxes) == 2:
             k = int(row["axis"] == "y")
             centers = [(b[k] + b[k + 2]) / 2 for b in boxes]
@@ -131,6 +150,6 @@ def demonstrate(row, image):
         else:
             a, b, c, d = boxes[0]
             evidence = f"The target spans x={a} to {c} and y={b} to {d}."
-        text = f"<reason>{evidence}</reason><boxes>{json.dumps(boxes)}</boxes>"
+        text = f"<reason>{evidence}</reason>" + text
     dialogue.messages.append(assistant(text + f"<answer>{row['answer']}</answer>"))
     return dialogue
