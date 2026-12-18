@@ -30,7 +30,9 @@ python scripts/prepare_v2_data.py --refcoco-dir "$REFCOCO_DIR" --out data/v2 \
 
 The refresh checks the split inventory, row identities and image file hashes. It reuses the recorded mirror-invariant RGB fingerprints without decoding evaluation images. It writes the two training JSONLs and updates training statistics in `manifest.json`. New full builds retain reservations for source images omitted by evaluation sampling. Older builds cover the emitted rows and gain evaluation JSONL checksums on their first successful refresh. Add `--download-missing` if the local training cache is too small.
 
-Each training image contributes up to six tasks by default. About 15% of pairs become two-choice direction questions with randomized option order. Only SFT retains internal crop targets for those questions. About 30% of the remaining RL pairs include an unverified hint. Swaps exchange the two roles and mirrors flip horizontal coordinates on x-axis questions. The original boxes and direction remain the targets.
+Each training source contributes up to six target tasks by default. When a pool has at least four distinct sources, the builder places 25% of SFT tasks and 35% of RL tasks on 1920×1440 grids. Each grid uses four images from that pool. The question names the target quadrant and all boxes use the full canvas. Composite rows record `source_image_ids` in reading order and a zero-based `quadrant` for the target. The total row budgets stay fixed.
+
+For both standard and composite scenes, about 15% of pairs become two-choice direction questions with randomized option order. Only SFT retains internal crop targets for those questions. About 40% of the remaining RL pairs include an unverified hint. Swaps exchange the two roles and mirrors flip horizontal coordinates on x-axis questions. The original boxes and direction remain the targets.
 
 ## Protocol
 
@@ -63,7 +65,7 @@ SFT masks every token outside the assistant body and its terminating token after
 
 GRPO first merges SFT into the BF16 base, then attaches fresh LoRA weights. Disabling only that adapter gives the frozen merged SFT reference without allocating another model. Evaluating an RL adapter requires the same base and SFT checkpoint. Replay scores each turn's exact sampled IDs, including EOS, conditional on that turn's prompt and images. Temperature and forbidden vision tokens match sampling. Inner epochs reuse detached old log probabilities and the same reference. The clipped surrogate uses the smaller of the clipped and unclipped objectives. The token KL estimate is `exp(d) - 1 - d` for `d = log p_ref - log p_policy`. Each trajectory averages over its assistant tokens. DDP normalizes by the global active group count. All-flat attempts log `updated=false` and consume a step without advancing the scheduler.
 
-Default rewards weight format by 0.2, mean role localization and answer by 1 each and geometric consistency by 0.25. A second turn costs 0.20. Invalid trajectories receive only the applicable cost. Single-target correctness requires IoU at least 0.5. Pair correctness uses the requested direction, with box quality and consistency reported separately.
+Both GRPO presets weight format by 0.2, mean role localization and answer by 1 each and geometric consistency by 0.80. A second turn costs 0.08. Invalid trajectories receive only the applicable cost. Single-target correctness requires IoU at least 0.5. Pair correctness uses the requested direction, with box quality and consistency reported separately.
 
 ## Evaluate and profile
 

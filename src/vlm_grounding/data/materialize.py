@@ -7,16 +7,21 @@ import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
-from itertools import islice, zip_longest
+from itertools import islice, permutations, zip_longest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from PIL import Image
 
+from ..geometry import restore_box
 from ..utils.hashing import sha256_bytes, sha256_file
 from ..utils.io import read_json, read_jsonl, write_json, write_jsonl
 from . import builders, dedup
+
+TILE_SIZE = (960, 720)
+CANVAS_SIZE = (2 * TILE_SIZE[0], 2 * TILE_SIZE[1])
+QUADRANTS = ("top-left", "top-right", "bottom-left", "bottom-right")
 
 
 def parquet(path, columns=None, *, batch_size=8):
@@ -198,6 +203,76 @@ def balanced(rows, n, rng, *, shuffle_groups=False):
     return result[:n]
 
 
+def quadrant_window(index):
+    w, h = TILE_SIZE
+    x, y = index % 2 * w, index // 2 * h
+    return x, y, x + w, y + h
+
+
+def composite_image(ids, paths):
+    canvas = Image.new("RGB", CANVAS_SIZE)
+    for index, i in enumerate(ids):
+        with Image.open(paths[i]) as source:
+            tile = source.convert("RGB").resize(TILE_SIZE, Image.Resampling.LANCZOS)
+        canvas.paste(tile, quadrant_window(index))
+    buffer = BytesIO()
+    canvas.save(buffer, "JPEG", quality=95, subsampling=0)
+    return buffer.getvalue()
+
+
+def quadrant_box(box, index):
+    # Preserve half units for odd edges, including one-unit-wide source boxes.
+    coords = restore_box(box, quadrant_window(index), *CANVAS_SIZE)
+    return [int(v) if v.is_integer() else v for v in coords]
+
+
+def composite_tasks(rows, split, rng, reserve, per_image):
+    """Replace a proportional sample of each task using only this pool's reserved images."""
+    paths = {row["image_id"]: row["image_path"] for row in rows}
+    fraction = {"sft": 0.25, "rl": 0.35}[split]
+    count = round(len(rows) * fraction)
+    if len(paths) < 4 or not count:
+        return
+
+    # The balanced draw cycles pair directions. Keep that coverage in both groups.
+    pairs = [i for i, row in enumerate(rows) if row["task"] == "pair"]
+    singles = [i for i, row in enumerate(rows) if row["task"] == "single"]
+    n_pairs = round(count * len(pairs) / len(rows))
+    selected = pairs[:n_pairs] + singles[: count - n_pairs]
+    rng.shuffle(selected)
+    # Share the canvas across up to four targets, filling unused quadrants from this split.
+    batch = min(4, per_image)
+    used = set()
+    for start in range(0, count, batch):
+        indices = selected[start : start + batch]
+        ids = list(dict.fromkeys(rows[i]["image_id"] for i in indices))
+        if len(ids) < 4:
+            ids.extend(rng.sample([i for i in paths if i not in ids], 4 - len(ids)))
+        rng.shuffle(ids)
+        # A small pool can draw the same layout twice. Try another ordering on collision.
+        for layout in permutations(ids):
+            if layout in used:
+                continue
+            used.add(layout)
+            identity = f"composite/{split}/" + "-".join(map(str, layout))
+            meta = reserve("train", identity, composite_image(layout, paths))
+            if meta:
+                break
+        else:
+            continue
+        for i in indices:
+            row = rows[i]
+            q = layout.index(row["image_id"])
+            rows[i] = dict(
+                row,
+                **meta,
+                source_image_ids=layout,
+                quadrant=q,
+                question=f"Use the {QUADRANTS[q]} quadrant. " + row["question"],
+                boxes=[quadrant_box(box, q) for box in row["boxes"]],
+            )
+
+
 def training_mix(rows, split, rng):
     """Replace selected pairs in place without changing the source or task budget."""
     pairs = [i for i, row in enumerate(rows) if row["task"] == "pair"]
@@ -209,7 +284,7 @@ def training_mix(rows, split, rng):
         return
 
     pairs = pairs[n:]
-    count = round(0.30 * len(pairs))
+    count = round(0.40 * len(pairs))
     # Horizontal reflection only contradicts x-axis answers. Use swaps for any shortfall.
     mirrors = [i for i in pairs if rows[i]["axis"] == "x"][: count // 2]
     selected = set(mirrors)
@@ -526,8 +601,13 @@ def prepare(
     if download_missing:
         consume(missing, True)
     for name, rows in pools.items():
-        splits[name] = balanced(rows, sizes[name], rng)
-        training_mix(splits[name], name, rng)
+        sampled = balanced(rows, sizes[name], rng)
+        composite_tasks(sampled, name, rng, reserve, per_image)
+        # Generate MCQ focus boxes and counterfactual hints in the final global frame.
+        for composite in (False, True):
+            subset = [r for r in sampled if ("source_image_ids" in r) == composite]
+            training_mix(subset, name, rng)
+            splits[name].extend(subset)
     report.update(excluded=dict(excluded), requested=sizes, train_seed=seed)
     if train_only:
         if any(len(splits[k]) < n for k, n in sizes.items()):

@@ -1,5 +1,7 @@
+import hashlib
 import json
 import tempfile
+import tomllib
 import unittest
 from collections import Counter
 from contextlib import redirect_stdout
@@ -9,7 +11,7 @@ from zipfile import ZipFile
 
 from PIL import Image, ImageOps
 
-from vlm_grounding.data import builders, materialize
+from vlm_grounding.data import builders, dedup, materialize, trajectories
 from vlm_grounding.utils.io import read_json, read_jsonl, write_json, write_jsonl
 
 
@@ -117,6 +119,128 @@ class DataTests(unittest.TestCase):
                 materialize.prepare(root, out, train_only=True, sft_size=1, rl_size=1)
             self.assertEqual((out / "sft.jsonl").read_bytes(), old_train)
 
+    def test_train_only_composites_use_disjoint_sources_and_preserve_all_frozen_splits(self):
+        from scripts import prepare_v2_data
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "out"
+            out.mkdir()
+            (root / "images").mkdir()
+            config = Path(__file__).parents[1] / "configs/eval_suite.toml"
+            names = [Path(p).stem for p in tomllib.loads(config.read_text())["manifests"]]
+            self.assertEqual(len(names), 12)
+            frozen = {}
+            for i, name in enumerate(names, 1):
+                image = root / f"images/{i}.jpg"
+                image.write_bytes(picture((i, 0, 0)))
+                keys = dedup.fingerprints(dict(id=i, width=100, height=50), image.read_bytes())
+                row = dict(
+                    split=name,
+                    uid=f"{name}/0",
+                    image_id=i,
+                    image_path=str(image),
+                    sha256=keys["sha256"],
+                    rgb=keys["rgb"],
+                )
+                path = out / f"{name}.jsonl"
+                write_jsonl(path, [row])
+                frozen[path] = (path.read_bytes(), path.stat().st_mtime_ns)
+            write_json(
+                out / "manifest.json",
+                dict(counts=dict.fromkeys(names, 1), excluded={}, tasks={}, sources={}),
+            )
+            # New IDs for a byte duplicate and a horizontal reflection of frozen pixels.
+            (root / "images/13.jpg").write_bytes((root / "images/1.jpg").read_bytes())
+            with Image.open(root / "images/2.jpg") as image:
+                ImageOps.mirror(image).save(root / "images/14.jpg", "PNG")
+            for i in range(15, 23):
+                (root / f"images/{i}.jpg").write_bytes(picture((i * 10,) * 3))
+            write_json(root / "train.json", [record(i) for i in range(1, 23)])
+            with redirect_stdout(None):
+                prepare_v2_data.main(
+                    [
+                        "--train-only",
+                        "--refcoco-dir",
+                        str(root),
+                        "--out",
+                        str(out),
+                        "--sft-size",
+                        "24",
+                        "--rl-size",
+                        "24",
+                    ]
+                )
+            for path, original in frozen.items():
+                self.assertEqual((path.read_bytes(), path.stat().st_mtime_ns), original)
+            sources = {}
+            for split, count in [("sft", 6), ("rl", 8)]:
+                rows = list(read_jsonl(out / f"{split}.jsonl"))
+                self.assertEqual(len(rows), 24)
+                sources[split] = {r["image_id"] for r in rows if "source_image_ids" not in r}
+                self.assertEqual(len(sources[split]), 4)
+                composites = [r for r in rows if "source_image_ids" in r]
+                self.assertEqual(len(composites), count)
+                self.assertEqual({r["task"] for r in composites}, {"single", "pair", "vqa"})
+                for row in composites:
+                    ids = row["source_image_ids"]
+                    self.assertEqual(len(ids), 4)
+                    self.assertEqual(set(ids), sources[split])
+                    self.assertNotIn(row["image_id"], range(1, 23))
+                    data = Path(row["image_path"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
+                    image = trajectories.open_image(row)
+                    self.assertEqual(image.size, (1920, 1440))
+                    for i, xy in zip(
+                        ids, [(480, 360), (1440, 360), (480, 1080), (1440, 1080)], strict=True
+                    ):
+                        self.assertEqual(image.getpixel(xy), (i * 10,) * 3)
+                    if split == "sft":
+                        demo = trajectories.demonstrate(row, image)
+                        self.assertEqual(len(demo.images), 2)
+                        crop = demo.images[1]
+                        self.assertEqual(crop.size, (512, 512))
+                        self.assertEqual(
+                            crop.getpixel((256, 256)), (ids[row["quadrant"]] * 10,) * 3
+                        )
+            self.assertTrue(sources["sft"].isdisjoint(sources["rl"]))
+            self.assertEqual(sources["sft"] | sources["rl"], set(range(15, 23)))
+
+    def test_quadrant_mapping_keeps_subunit_edges_and_canvas_boundaries(self):
+        self.assertEqual(materialize.quadrant_box([0, 0, 1, 1], 0), [0, 0, 0.5, 0.5])
+        self.assertEqual(
+            materialize.quadrant_box([999, 999, 1000, 1000], 3), [999.5, 999.5, 1000, 1000]
+        )
+
+    def test_three_sources_per_split_keep_only_standard_tasks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "images").mkdir()
+            for i in range(6):
+                (root / f"images/{i}.jpg").write_bytes(picture((i, 2, 3)))
+            write_json(root / "train.json", [record(i) for i in range(6)])
+            materialize.prepare(root, root / "out", sft_size=18, rl_size=18)
+            for split in ("sft", "rl"):
+                rows = list(read_jsonl(root / f"out/{split}.jsonl"))
+                self.assertEqual(len(rows), 18)
+                self.assertEqual(len({r["image_id"] for r in rows}), 3)
+                self.assertTrue(
+                    all(r["width"] == 100 and "source_image_ids" not in r for r in rows)
+                )
+
+    def test_repeated_grid_draw_still_fills_the_budget_with_four_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "images").mkdir()
+            for i in range(4):
+                (root / f"images/{i}.jpg").write_bytes(picture((50 * i, 2, 3)))
+            write_json(root / "train.json", [record(i) for i in range(4)])
+            materialize.prepare(root, root / "out", sft_size=0, rl_size=24, seed=47)
+            rows = list(read_jsonl(root / "out/rl.jsonl"))
+            grids = [r for r in rows if "source_image_ids" in r]
+            self.assertEqual(len(grids), 8)
+            self.assertGreater(len({r["sha256"] for r in grids}), 1)
+
     def test_training_mix_is_capped_repeatable_and_keeps_the_true_targets(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -134,11 +258,42 @@ class DataTests(unittest.TestCase):
             gold = {
                 r["question"]: r for r in builders.tasks(builders.references(records[0], 100, 50))
             }
+            for name, dx, dy in [
+                ("top-left", 0, 0),
+                ("top-right", 500, 0),
+                ("bottom-left", 0, 500),
+                ("bottom-right", 500, 500),
+            ]:
+                refs = [
+                    ("red coat", 1, [50, 100, 150, 200]),
+                    ("blue hat", 1, [300, 300, 400, 450]),
+                    ("dog", 2, [200, 25, 250, 75]),
+                ]
+                mapped = [
+                    (text, cat, [x1 + dx, y1 + dy, x2 + dx, y2 + dy])
+                    for text, cat, (x1, y1, x2, y2) in refs
+                ]
+                for task in builders.tasks(mapped):
+                    question = f"Use the {name} quadrant. " + task["question"]
+                    gold[question] = dict(task, question=question)
             for split in ("sft", "rl"):
                 rows = list(read_jsonl(out / f"{split}.jsonl"))
                 self.assertEqual(len(rows), 120)
                 with self.subTest(split=split):
-                    self.assertEqual(max(Counter(r["image_id"] for r in rows).values()), 6)
+                    self.assertLessEqual(max(Counter(r["image_id"] for r in rows).values()), 6)
+                    targets = Counter(
+                        r["source_image_ids"][r["quadrant"]] if "quadrant" in r else r["image_id"]
+                        for r in rows
+                    )
+                    self.assertEqual(set(targets.values()), {6})
+                composites = [r for r in rows if "source_image_ids" in r]
+                self.assertEqual(len(composites), 30 if split == "sft" else 42)
+                self.assertEqual({r["quadrant"] for r in composites}, {0, 1, 2, 3})
+                for r in rows:
+                    if r["task"] != "vqa":
+                        original = gold[r["question"].split(" Unverified")[0]]
+                        self.assertEqual(r["boxes"], original["boxes"])
+                        self.assertEqual(r["answer"], original["answer"])
                 vqa = [r for r in rows if r["task"] == "vqa"]
                 with self.subTest(split=split):
                     self.assertEqual(len(vqa), 9)
@@ -152,17 +307,20 @@ class DataTests(unittest.TestCase):
                     )
                 hints = [r for r in rows if "Unverified" in r["question"]]
                 with self.subTest(split=split):
-                    self.assertEqual(len(hints), 15 if split == "rl" else 0)
-                for j, r in enumerate(hints):
+                    self.assertEqual(len(hints), 20 if split == "rl" else 0)
+                for composite in (False, True):
+                    probes = [r["probe"] for r in hints if ("source_image_ids" in r) == composite]
+                    n = (7 if composite else 13) if split == "rl" else 0
+                    self.assertEqual(probes, (["cf_swap", "cf_mirror"] * n)[:n])
+                for r in hints:
                     self.assertEqual(r["task"], "pair")
                     original = gold[r["question"].split(" Unverified")[0]]
                     self.assertEqual(r["boxes"], original["boxes"])
                     self.assertEqual(r["answer"], original["answer"])
                     self.assertNotEqual(r["hint_answer"], r["answer"])
-                    self.assertEqual(r["probe"], ("cf_swap", "cf_mirror")[j % 2])
                     hint = (
                         original["boxes"][::-1]
-                        if j % 2 == 0
+                        if r["probe"] == "cf_swap"
                         else [
                             [1000 - x2, y1, 1000 - x1, y2] for x1, y1, x2, y2 in original["boxes"]
                         ]
@@ -249,8 +407,6 @@ class DataTests(unittest.TestCase):
             for i in range(3, 9):
                 (root / f"images/{i}.jpg").write_bytes(picture((i, 2, 3)))
             (root / "train.json").write_text(json.dumps([record(i) for i in range(1, 9)]))
-            import hashlib
-
             diag = dict(
                 id=1,
                 a="dog",

@@ -1,4 +1,6 @@
+import tomllib
 import unittest
+from pathlib import Path
 
 from vlm_grounding.train import rewards
 
@@ -8,6 +10,18 @@ ZOOM = '<zoom bbox="[0,0,10,10]"/>'
 
 
 class RewardTests(unittest.TestCase):
+    def test_grpo_presets_reward_consistency_and_charge_for_zoom(self):
+        for preset in ("grpo_active_zoom", "grpo_single_turn"):
+            with self.subTest(preset=preset):
+                path = Path(__file__).parents[1] / "configs" / f"{preset}.toml"
+                train = tomllib.loads(path.read_text())["train"]
+                options = dict(zoom_penalty=train["zoom_penalty"], weights=train["weights"])
+                direct = rewards.score(PAIR, [FINAL], **options)
+                zoomed = rewards.score(PAIR, [ZOOM, FINAL], **options)
+                wrong = rewards.score(PAIR, [FINAL.replace("above", "below")], **options)
+                self.assertAlmostEqual(direct["reward_total"] - wrong["reward_total"], 1.8)
+                self.assertAlmostEqual(direct["reward_total"] - zoomed["reward_total"], 0.08)
+
     def test_format_gate(self):
         for turns in [[FINAL], [ZOOM, FINAL]]:
             self.assertEqual(rewards.format_reward(PAIR, turns), 1)

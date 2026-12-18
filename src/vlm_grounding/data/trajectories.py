@@ -142,7 +142,7 @@ def demonstrate(row, image):
         )
         dialogue, _ = observe(dialogue, first, box)
     text = f"<boxes>{json.dumps(boxes)}</boxes>" if boxes else ""
-    if boxes and (box or len(boxes) == 1):
+    if boxes:
         if len(boxes) == 2:
             k = int(row["axis"] == "y")
             centers = [(b[k] + b[k + 2]) / 2 for b in boxes]

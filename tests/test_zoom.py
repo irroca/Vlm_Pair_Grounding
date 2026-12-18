@@ -68,12 +68,23 @@ class ZoomTests(unittest.TestCase):
             self.assertEqual(max(d.images[1].size), 512)
 
     def test_clear_pair_at_both_thresholds_answers_directly_even_in_a_crowd(self):
-        d = tr.demonstrate(dict(PAIR, crowded=True), IMAGE)
-        self.assertEqual(len(d.messages), 2)
-        self.assertTrue(d.messages[1]["content"].startswith("<boxes>"))
-        self.assertEqual(
-            tr.parse(PAIR, d.messages[1]["content"]), tr.Prediction(PAIR["boxes"], "left")
-        )
+        for axis, centers, answer in [
+            ("x", "90.0 and 700.0", "left"),
+            ("y", "125.0 and 700.0", "above"),
+        ]:
+            with self.subTest(axis=axis):
+                row = dict(PAIR, crowded=True, axis=axis, answer=answer)
+                d = tr.demonstrate(row, IMAGE)
+                self.assertEqual(len(d.messages), 2)
+                text = d.messages[1]["content"]
+                self.assertTrue(
+                    text.startswith(
+                        f"<reason>The {axis} centers of A and B are {centers}.</reason><boxes>"
+                    ),
+                    text,
+                )
+                self.assertTrue(text.endswith(f"</boxes><answer>{answer}</answer>"))
+                self.assertEqual(tr.parse(row, text), tr.Prediction(PAIR["boxes"], answer))
 
     def test_pair_zoom_triggers_preserve_global_boxes(self):
         coarse = [10, 30, 350, 475]
@@ -93,6 +104,7 @@ class ZoomTests(unittest.TestCase):
                 self.assertIsInstance(first, list)
                 if "coarse_box" in changes:
                     self.assertEqual(first, coarse)
+                self.assertIn("<reason>The x centers of A and B are ", d.messages[-1]["content"])
                 self.assertEqual(tr.parse(row, d.messages[-1]["content"]).boxes, row["boxes"])
 
     def test_vqa_focus_controls_zoom_without_changing_answer_format(self):
