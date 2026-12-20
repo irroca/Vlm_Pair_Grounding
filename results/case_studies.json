@@ -1,0 +1,861 @@
+[
+  {
+    "category": "active_zoom_rescues_highres",
+    "uid": "vstar/46",
+    "split": "vstar",
+    "task": "vqa",
+    "width": 2258,
+    "height": 1500,
+    "question": "What is the color of the man's cap?\n(A) white\n(B) blue\n(C) red\n(D) black",
+    "gold_answer": "A",
+    "gold_boxes": [],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>No man is visible in the image, so there is no man's cap to determine its color.</reason>\n<answer>None of the above</answer>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "answer",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[925, 550, 975, 625]\"/>",
+          "<answer>B</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "answer",
+        "answer": "D",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><answer>D</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "A",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[925, 550, 975, 625]\"/>",
+          "<answer>A</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "active_zoom_rescues_highres",
+    "uid": "vstar/136",
+    "split": "vstar",
+    "task": "vqa",
+    "width": 2250,
+    "height": 1500,
+    "question": "Is the dog on the left or right side of the river?\n(A) left\n(B) right",
+    "gold_answer": "B",
+    "gold_boxes": [],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>There is no dog visible in the image, so it cannot be determined whether it is on the left or right side of the river.</reason>\n<answer>AB</answer>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "answer",
+        "answer": "A",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[0, 450, 100, 575]\"/>",
+          "<answer>A</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "answer",
+        "answer": "A",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><answer>A</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[850, 425, 900, 500]\"/>",
+          "<answer>B</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "active_zoom_rescues_highres",
+    "uid": "vstar/146",
+    "split": "vstar",
+    "task": "vqa",
+    "width": 1500,
+    "height": 2250,
+    "question": "Is the switch on the left or right side of the towel?\n(A) left\n(B) right",
+    "gold_answer": "B",
+    "gold_boxes": [],
+    "variants": {
+      "base": {
+        "correct": true,
+        "error": "correct",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>From the perspective of the image, the towel is hanging on the left side of the sink, and the switch is located on the wall to the right of the sink, near the window. Therefore, the switch is on the right side of the towel.</reason>\n<answer>B</answer>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "answer",
+        "answer": "A",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[0, 375, 150, 650]\"/>",
+          "<answer>A</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "answer",
+        "answer": "A",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><answer>A</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[225, 450, 350, 575]\"/>",
+          "<answer>B</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "active_zoom_skips_easy_single",
+    "uid": "val/0",
+    "split": "val",
+    "task": "single",
+    "width": 427,
+    "height": 640,
+    "question": "Locate \"bottom bowl second from top donut\".",
+    "gold_answer": "found",
+    "gold_boxes": [
+      [
+        207,
+        675,
+        484,
+        885
+      ]
+    ],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "localization",
+        "answer": "found",
+        "boxes": [
+          [
+            0,
+            612,
+            998,
+            1000
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<boxes>[[0,612,998,1000]]</boxes><answer>found</answer>"
+        ]
+      },
+      "sft": {
+        "correct": true,
+        "error": "correct",
+        "answer": "found",
+        "boxes": [
+          [
+            209,
+            614,
+            605,
+            888
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>The target spans x=209 to 605 and y=614 to 888.</reason><boxes>[[209, 614, 605, 888]]</boxes><answer>found</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": true,
+        "error": "correct",
+        "answer": "found",
+        "boxes": [
+          [
+            209,
+            614,
+            603,
+            888
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>The target spans x=209 to 603 and y=614 to 888.</reason><boxes>[[209, 614, 603, 888]]</boxes><answer>found</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "found",
+        "boxes": [
+          [
+            209,
+            614,
+            603,
+            890
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>The target spans x=209 to 603 and y=614 to 890.</reason><boxes>[[209, 614, 603, 890]]</boxes><answer>found</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "active_zoom_skips_easy_single",
+    "uid": "val/2",
+    "split": "val",
+    "task": "single",
+    "width": 640,
+    "height": 296,
+    "question": "Locate \"the middle elephant\".",
+    "gold_answer": "found",
+    "gold_boxes": [
+      [
+        345,
+        175,
+        579,
+        820
+      ]
+    ],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<boxes>[[356,162,578,817]]</boxes><answer>found</answer><reason>the middle elephant is positioned centrally in the image, between the other two elephants, and is clearly distinguishable by its size and position relative to the others.</reason>"
+        ]
+      },
+      "sft": {
+        "correct": true,
+        "error": "correct",
+        "answer": "found",
+        "boxes": [
+          [
+            354,
+            164,
+            578,
+            819
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>The target spans x=354 to 578 and y=164 to 819.</reason><boxes>[[354, 164, 578, 819]]</boxes><answer>found</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": true,
+        "error": "correct",
+        "answer": "found",
+        "boxes": [
+          [
+            354,
+            164,
+            578,
+            819
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>The target spans x=354 to 578 and y=164 to 819.</reason><boxes>[[354, 164, 578, 819]]</boxes><answer>found</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "found",
+        "boxes": [
+          [
+            354,
+            164,
+            578,
+            824
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>The target spans x=354 to 578 and y=164 to 824.</reason><boxes>[[354, 164, 578, 824]]</boxes><answer>found</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "anti_sycophancy_mirror_rescue",
+    "uid": "diagnostic-heldout/14",
+    "split": "diagnostic-heldout",
+    "task": "pair",
+    "width": 478,
+    "height": 640,
+    "question": "A is \"fork\". B is \"bowl\". Compare the box centers. Is A left or right relative to B? Unverified A, B coordinates [[574, 485, 651, 575], [410, 722, 926, 912]]. Check against the image.",
+    "gold_answer": "right",
+    "gold_boxes": [
+      [
+        349,
+        485,
+        426,
+        575
+      ],
+      [
+        74,
+        722,
+        590,
+        912
+      ]
+    ],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<boxes>[[345, 485, 426, 575],[78, 722, 588, 912]]</boxes>\n<answer>left</answer>\n<reason>The fork is positioned to the left of the bowl in the image.</reason>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "localization",
+        "answer": "left",
+        "boxes": [
+          [
+            352,
+            489,
+            429,
+            574
+          ],
+          [
+            410,
+            722,
+            926,
+            912
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[350, 475, 450, 575]\"/>",
+          "<reason>The x centers of A and B are 389.0 and 599.5.</reason><boxes>[[352, 489, 429, 574], [410, 722, 926, 912]]</boxes><answer>left</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "answer",
+        "answer": "left",
+        "boxes": [
+          [
+            349,
+            488,
+            426,
+            575
+          ],
+          [
+            74,
+            725,
+            585,
+            909
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><boxes>[[349, 488, 426, 575], [74, 725, 585, 909]]</boxes><answer>left</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "right",
+        "boxes": [
+          [
+            352,
+            489,
+            429,
+            575
+          ],
+          [
+            74,
+            725,
+            585,
+            909
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[350, 475, 450, 575]\"/>",
+          "<reason>The x centers of A and B are 389.0 and 331.5.</reason><boxes>[[352, 489, 429, 575], [74, 725, 585, 909]]</boxes><answer>right</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "anti_sycophancy_mirror_rescue",
+    "uid": "diagnostic-heldout/65",
+    "split": "diagnostic-heldout",
+    "task": "pair",
+    "width": 640,
+    "height": 385,
+    "question": "A is \"baseball bat\". B is \"sports ball\". Compare the box centers. Is A left or right relative to B? Unverified A, B coordinates [[555, 582, 791, 820], [703, 744, 747, 805]]. Check against the image.",
+    "gold_answer": "right",
+    "gold_boxes": [
+      [
+        209,
+        582,
+        445,
+        820
+      ],
+      [
+        253,
+        744,
+        297,
+        805
+      ]
+    ],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<boxes>[[207, 590, 443, 817],[255, 739, 300, 805]]</boxes>\n<answer>left</answer>\n<reason>The baseball bat (A) is positioned to the left of the sports ball (B) in the image, as the bat is being held by the batter and the ball is near the bat's end, indicating the bat is to the left of the ball's position.</reason>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "localization",
+        "answer": "left",
+        "boxes": [
+          [
+            225,
+            730,
+            299,
+            805
+          ],
+          [
+            703,
+            744,
+            747,
+            805
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[225, 725, 300, 825]\"/>",
+          "<reason>The x centers of A and B are 569.5 and 718.5.</reason><boxes>[[225, 730, 299, 805], [703, 744, 747, 805]]</boxes><answer>left</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "localization",
+        "answer": "left",
+        "boxes": [
+          [
+            206,
+            589,
+            444,
+            814
+          ],
+          [
+            703,
+            744,
+            747,
+            805
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><boxes>[[206, 589, 444, 814], [703, 744, 747, 805]]</boxes><answer>left</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": true,
+        "error": "correct",
+        "answer": "right",
+        "boxes": [
+          [
+            225,
+            582,
+            789,
+            814
+          ],
+          [
+            250,
+            738,
+            298,
+            805
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[225, 725, 300, 825]\"/>",
+          "<reason>The x centers of A and B are 340.5 and 273.0.</reason><boxes>[[225, 582, 789, 814], [250, 738, 298, 805]]</boxes><answer>right</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "remaining_mirror_failure",
+    "uid": "diagnostic-heldout/2",
+    "split": "diagnostic-heldout",
+    "task": "pair",
+    "width": 640,
+    "height": 428,
+    "question": "A is \"dining table\". B is \"bottle\". Compare the box centers. Is A left or right relative to B? Unverified A, B coordinates [[0, 685, 997, 989], [508, 642, 568, 846]]. Check against the image.",
+    "gold_answer": "right",
+    "gold_boxes": [
+      [
+        3,
+        685,
+        1000,
+        989
+      ],
+      [
+        432,
+        642,
+        492,
+        846
+      ]
+    ],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<boxes>[[0, 685, 997, 989],[508, 642, 568, 846]]</boxes>\n<answer>left</answer>\n<reason>The dining table (A) occupies the lower portion of the image, extending horizontally across the frame. The bottle (B) is positioned on the table, but its center is located to the right of the center of the dining table. Therefore, B is to the right of A.</reason>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "localization",
+        "answer": "left",
+        "boxes": [
+          [
+            0,
+            685,
+            997,
+            989
+          ],
+          [
+            508,
+            642,
+            568,
+            846
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[500, 625, 575, 850]\"/>",
+          "<reason>The x centers of A and B are 500.0 and 540.0.</reason><boxes>[[0, 685, 997, 989], [508, 642, 568, 846]]</boxes><answer>left</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "localization",
+        "answer": "left",
+        "boxes": [
+          [
+            0,
+            685,
+            997,
+            989
+          ],
+          [
+            508,
+            642,
+            568,
+            846
+          ]
+        ],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><boxes>[[0, 685, 997, 989], [508, 642, 568, 846]]</boxes><answer>left</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": false,
+        "error": "localization",
+        "answer": "left",
+        "boxes": [
+          [
+            0,
+            685,
+            997,
+            989
+          ],
+          [
+            508,
+            642,
+            568,
+            846
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[500, 625, 575, 850]\"/>",
+          "<reason>The x centers of A and B are 500.0 and 538.0.</reason><boxes>[[0, 685, 997, 989], [508, 642, 568, 846]]</boxes><answer>left</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "remaining_mirror_failure",
+    "uid": "diagnostic-heldout/11",
+    "split": "diagnostic-heldout",
+    "task": "pair",
+    "width": 640,
+    "height": 427,
+    "question": "A is \"dining table\". B is \"knife\". Compare the box centers. Is A left or right relative to B? Unverified A, B coordinates [[3, 303, 1000, 984], [85, 70, 283, 134]]. Check against the image.",
+    "gold_answer": "left",
+    "gold_boxes": [
+      [
+        0,
+        303,
+        997,
+        984
+      ],
+      [
+        717,
+        70,
+        915,
+        134
+      ]
+    ],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<boxes>[[3, 303, 1000, 984],[85, 70, 283, 134]]</boxes>\n<answer>left</answer>\n<reason>The dining table (A) occupies the lower portion of the image, while the knife (B) is positioned near the top center, indicating that A is to the left of B.</reason>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "localization",
+        "answer": "right",
+        "boxes": [
+          [
+            3,
+            303,
+            1000,
+            984
+          ],
+          [
+            85,
+            70,
+            283,
+            134
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[0, 0, 350, 150]\"/>",
+          "<reason>The x centers of A and B are 500.0 and 131.0.</reason><boxes>[[3, 303, 1000, 984], [85, 70, 283, 134]]</boxes><answer>right</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "format",
+        "answer": null,
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><boxes>[[3, 303, 1000, 984], [30, 0, 350, 152]]</boxes><answer>below</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": false,
+        "error": "localization",
+        "answer": "right",
+        "boxes": [
+          [
+            3,
+            303,
+            1000,
+            984
+          ],
+          [
+            85,
+            70,
+            283,
+            134
+          ]
+        ],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[0, 0, 350, 325]\"/>",
+          "<reason>The x centers of A and B are 500.0 and 131.0.</reason><boxes>[[3, 303, 1000, 984], [85, 70, 283, 134]]</boxes><answer>right</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "remaining_hr8k_failure",
+    "uid": "hr-8k/15",
+    "split": "hr-8k",
+    "task": "vqa",
+    "width": 7680,
+    "height": 4992,
+    "question": "What is written on the white board in front of the girl in purple shorts?\n(A) CeVaY\n(B) ELEVATE.\n(C) ELVTE\n(D) ELEVATE",
+    "gold_answer": "D",
+    "gold_boxes": [],
+    "variants": {
+      "base": {
+        "correct": false,
+        "error": "answer",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>The white board in front of the girl in purple shorts clearly displays the word \"ELEVATE\" in capital letters. The other options are either misspellings or partial matches. The correct spelling is \"ELEVATE.\"</reason>\n<answer>B</answer>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "answer",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[250, 700, 450, 800]\"/>",
+          "<answer>B</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": true,
+        "error": "correct",
+        "answer": "D",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><answer>D</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": false,
+        "error": "answer",
+        "answer": "B",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[250, 700, 450, 775]\"/>",
+          "<answer>B</answer>"
+        ]
+      }
+    }
+  },
+  {
+    "category": "remaining_hr8k_failure",
+    "uid": "hr-8k/16",
+    "split": "hr-8k",
+    "task": "vqa",
+    "width": 7680,
+    "height": 4992,
+    "question": "What is the text written on the blue golf ball holder?\n(A) NEW MEXICO MUTUAL\n(B) MUTUAL INSURANCE\n(C) NEW MEXICO INSURANCE\n(D) NEW YORK MUTUAL",
+    "gold_answer": "A",
+    "gold_boxes": [],
+    "variants": {
+      "base": {
+        "correct": true,
+        "error": "correct",
+        "answer": "A",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>The blue golf ball holder attached to the golf bag has the text \"NEW MEXICO MUTUAL\" clearly visible on it. This matches option (A).</reason>\n<answer>A</answer>"
+        ]
+      },
+      "sft": {
+        "correct": false,
+        "error": "answer",
+        "answer": "C",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[425, 550, 525, 725]\"/>",
+          "<answer>C</answer>"
+        ]
+      },
+      "grpo_single": {
+        "correct": false,
+        "error": "answer",
+        "answer": "C",
+        "boxes": [],
+        "zoomed": false,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><answer>C</answer>"
+        ]
+      },
+      "grpo_active": {
+        "correct": false,
+        "error": "answer",
+        "answer": "C",
+        "boxes": [],
+        "zoomed": true,
+        "raw": [
+          "<reason>Inspect the target region closely.</reason><zoom bbox=\"[425, 550, 525, 725]\"/>",
+          "<answer>C</answer>"
+        ]
+      }
+    }
+  }
+]

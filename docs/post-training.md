@@ -109,4 +109,6 @@ Reports include per-split and task slices, same-category pairs, CV-Bench shortcu
 
 The profiler synchronizes CUDA around each request, starting with a decoded RGB image. Timing includes preprocessing, generation, cropping and parsing. Visual token counts include the repeated original image on turn two. Peak memory is allocated GPU memory including the model. Frontiers compare accuracy and mean latency separately for original long sides below 1500 pixels, 1500–4096 pixels and above 4096 pixels.
 
-No GPU measurements or benchmark scores are bundled with these experiments.
+The [V2.2 technical report](REPORT.md) covers the [benchmark scores](../results/eval_summary.json), [paired comparisons](../results/pairwise_comparisons.json), [training logs](../results/steps/) and [latency profiles](../results/latency.json). The [six figures](../figures/) include the [accuracy–latency frontiers](../figures/pareto.pdf). The saved profiles contain 120 standard, 80 high-resolution and 40 above-4K requests per variant. The example above selects a new sample. Its per-manifest limit does not specify the number of requests in each size group.
+
+To rebuild all six figures offline from the saved measurements, use the [CPU quick start](../README.md#offline-cpu-checks-and-figures). It passes all four step logs and the paired comparison file to the plotting script.

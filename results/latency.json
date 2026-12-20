@@ -1,0 +1,380 @@
+{
+  "standard": {
+    "points": [
+      {
+        "variant": "base",
+        "n": 120,
+        "mean_ms": 2434.765021157606,
+        "p50_ms": 2607.823966536671,
+        "p95_ms": 3378.284630877897,
+        "accuracy": 0.15,
+        "peak_gib": 8.463451862335205,
+        "calls": 1,
+        "visual_tokens": 280.6666666666667,
+        "generated_tokens": 78.70833333333333
+      },
+      {
+        "variant": "highres",
+        "n": 120,
+        "mean_ms": 2439.5549766447707,
+        "p50_ms": 2630.1702144555748,
+        "p95_ms": 3369.619402638636,
+        "accuracy": 0.15,
+        "peak_gib": 8.463451862335205,
+        "calls": 1,
+        "visual_tokens": 281.96666666666664,
+        "generated_tokens": 78.73333333333333
+      },
+      {
+        "variant": "heuristic",
+        "n": 120,
+        "mean_ms": 2442.639788084974,
+        "p50_ms": 2621.021366911009,
+        "p95_ms": 3375.0479002017523,
+        "accuracy": 0.15,
+        "peak_gib": 8.464319705963135,
+        "calls": 1,
+        "visual_tokens": 280.6666666666667,
+        "generated_tokens": 78.70833333333333
+      },
+      {
+        "variant": "sft",
+        "n": 120,
+        "mean_ms": 2953.974495292641,
+        "p50_ms": 3463.470677146688,
+        "p95_ms": 3583.99989255704,
+        "accuracy": 0.9083333333333333,
+        "peak_gib": 8.57170057296753,
+        "calls": 1.6666666666666667,
+        "visual_tokens": 639.925,
+        "generated_tokens": 94.75
+      },
+      {
+        "variant": "grpo_single",
+        "n": 120,
+        "mean_ms": 3476.0197697672993,
+        "p50_ms": 3501.765722874552,
+        "p95_ms": 3614.2131353961304,
+        "accuracy": 0.8166666666666667,
+        "peak_gib": 8.6213698387146,
+        "calls": 1,
+        "visual_tokens": 280.6666666666667,
+        "generated_tokens": 61.6
+      },
+      {
+        "variant": "grpo_active",
+        "n": 120,
+        "mean_ms": 5371.982238340813,
+        "p50_ms": 6292.425035033375,
+        "p95_ms": 6524.643756402656,
+        "accuracy": 0.925,
+        "peak_gib": 8.752248287200928,
+        "calls": 1.6666666666666667,
+        "visual_tokens": 639.925,
+        "generated_tokens": 94.775
+      },
+      {
+        "variant": "lang_r8",
+        "n": 120,
+        "mean_ms": 2951.2531602056697,
+        "p50_ms": 3462.275386089459,
+        "p95_ms": 3569.2552170483395,
+        "accuracy": 0.8916666666666667,
+        "peak_gib": 8.57170057296753,
+        "calls": 1.6666666666666667,
+        "visual_tokens": 640.0583333333333,
+        "generated_tokens": 94.71666666666667
+      }
+    ],
+    "frontier": [
+      {
+        "variant": "base",
+        "n": 120,
+        "mean_ms": 2434.765021157606,
+        "p50_ms": 2607.823966536671,
+        "p95_ms": 3378.284630877897,
+        "accuracy": 0.15,
+        "peak_gib": 8.463451862335205,
+        "calls": 1,
+        "visual_tokens": 280.6666666666667,
+        "generated_tokens": 78.70833333333333
+      },
+      {
+        "variant": "lang_r8",
+        "n": 120,
+        "mean_ms": 2951.2531602056697,
+        "p50_ms": 3462.275386089459,
+        "p95_ms": 3569.2552170483395,
+        "accuracy": 0.8916666666666667,
+        "peak_gib": 8.57170057296753,
+        "calls": 1.6666666666666667,
+        "visual_tokens": 640.0583333333333,
+        "generated_tokens": 94.71666666666667
+      },
+      {
+        "variant": "sft",
+        "n": 120,
+        "mean_ms": 2953.974495292641,
+        "p50_ms": 3463.470677146688,
+        "p95_ms": 3583.99989255704,
+        "accuracy": 0.9083333333333333,
+        "peak_gib": 8.57170057296753,
+        "calls": 1.6666666666666667,
+        "visual_tokens": 639.925,
+        "generated_tokens": 94.75
+      },
+      {
+        "variant": "grpo_active",
+        "n": 120,
+        "mean_ms": 5371.982238340813,
+        "p50_ms": 6292.425035033375,
+        "p95_ms": 6524.643756402656,
+        "accuracy": 0.925,
+        "peak_gib": 8.752248287200928,
+        "calls": 1.6666666666666667,
+        "visual_tokens": 639.925,
+        "generated_tokens": 94.775
+      }
+    ]
+  },
+  "highres": {
+    "points": [
+      {
+        "variant": "base",
+        "n": 80,
+        "mean_ms": 1781.2576817930676,
+        "p50_ms": 1635.1244319230318,
+        "p95_ms": 2725.6018358515576,
+        "accuracy": 0.65,
+        "peak_gib": 8.442038536071777,
+        "calls": 1,
+        "visual_tokens": 367.2625,
+        "generated_tokens": 56.325
+      },
+      {
+        "variant": "highres",
+        "n": 80,
+        "mean_ms": 1737.92262962088,
+        "p50_ms": 1625.7872423157096,
+        "p95_ms": 2364.380295714363,
+        "accuracy": 0.75,
+        "peak_gib": 8.595624923706055,
+        "calls": 1,
+        "visual_tokens": 1012.8375,
+        "generated_tokens": 51.6
+      },
+      {
+        "variant": "heuristic",
+        "n": 80,
+        "mean_ms": 1800.331287033623,
+        "p50_ms": 1652.9352278448641,
+        "p95_ms": 2742.9753119824454,
+        "accuracy": 0.65,
+        "peak_gib": 8.442038536071777,
+        "calls": 1,
+        "visual_tokens": 367.2625,
+        "generated_tokens": 56.325
+      },
+      {
+        "variant": "sft",
+        "n": 80,
+        "mean_ms": 1494.539486413123,
+        "p50_ms": 1488.852996379137,
+        "p95_ms": 1640.6056795502082,
+        "accuracy": 0.5875,
+        "peak_gib": 8.56116008758545,
+        "calls": 2,
+        "visual_tokens": 990.525,
+        "generated_tokens": 41.9875
+      },
+      {
+        "variant": "grpo_single",
+        "n": 80,
+        "mean_ms": 1035.4835699428804,
+        "p50_ms": 1048.816941678524,
+        "p95_ms": 1053.108360315673,
+        "accuracy": 0.65,
+        "peak_gib": 8.590204238891602,
+        "calls": 1,
+        "visual_tokens": 367.2625,
+        "generated_tokens": 17.225
+      },
+      {
+        "variant": "grpo_active",
+        "n": 80,
+        "mean_ms": 2602.447273931466,
+        "p50_ms": 2609.4095970038325,
+        "p95_ms": 2794.3116472335532,
+        "accuracy": 0.5875,
+        "peak_gib": 8.747169971466064,
+        "calls": 2,
+        "visual_tokens": 990.525,
+        "generated_tokens": 41.9875
+      },
+      {
+        "variant": "lang_r8",
+        "n": 80,
+        "mean_ms": 1486.6733707254753,
+        "p50_ms": 1478.981530526653,
+        "p95_ms": 1610.648736031726,
+        "accuracy": 0.725,
+        "peak_gib": 8.56116008758545,
+        "calls": 2,
+        "visual_tokens": 990.525,
+        "generated_tokens": 41.925
+      }
+    ],
+    "frontier": [
+      {
+        "variant": "grpo_single",
+        "n": 80,
+        "mean_ms": 1035.4835699428804,
+        "p50_ms": 1048.816941678524,
+        "p95_ms": 1053.108360315673,
+        "accuracy": 0.65,
+        "peak_gib": 8.590204238891602,
+        "calls": 1,
+        "visual_tokens": 367.2625,
+        "generated_tokens": 17.225
+      },
+      {
+        "variant": "lang_r8",
+        "n": 80,
+        "mean_ms": 1486.6733707254753,
+        "p50_ms": 1478.981530526653,
+        "p95_ms": 1610.648736031726,
+        "accuracy": 0.725,
+        "peak_gib": 8.56116008758545,
+        "calls": 2,
+        "visual_tokens": 990.525,
+        "generated_tokens": 41.925
+      },
+      {
+        "variant": "highres",
+        "n": 80,
+        "mean_ms": 1737.92262962088,
+        "p50_ms": 1625.7872423157096,
+        "p95_ms": 2364.380295714363,
+        "accuracy": 0.75,
+        "peak_gib": 8.595624923706055,
+        "calls": 1,
+        "visual_tokens": 1012.8375,
+        "generated_tokens": 51.6
+      }
+    ]
+  },
+  "above_4k": {
+    "points": [
+      {
+        "variant": "base",
+        "n": 40,
+        "mean_ms": 1801.4165998785757,
+        "p50_ms": 1700.6313123274595,
+        "p95_ms": 2540.8283159369603,
+        "accuracy": 0.75,
+        "peak_gib": 8.433929920196533,
+        "calls": 1,
+        "visual_tokens": 358,
+        "generated_tokens": 53.4
+      },
+      {
+        "variant": "highres",
+        "n": 40,
+        "mean_ms": 1816.8008245527744,
+        "p50_ms": 1792.3828549683094,
+        "p95_ms": 2250.944460858591,
+        "accuracy": 1.0,
+        "peak_gib": 8.59305191040039,
+        "calls": 1,
+        "visual_tokens": 981.6,
+        "generated_tokens": 50.925
+      },
+      {
+        "variant": "heuristic",
+        "n": 40,
+        "mean_ms": 1814.562714053318,
+        "p50_ms": 1711.603990988806,
+        "p95_ms": 2566.641598637216,
+        "accuracy": 0.75,
+        "peak_gib": 8.43328046798706,
+        "calls": 1,
+        "visual_tokens": 358,
+        "generated_tokens": 53.4
+      },
+      {
+        "variant": "sft",
+        "n": 40,
+        "mean_ms": 1747.9059999692254,
+        "p50_ms": 1744.341041892767,
+        "p95_ms": 1822.1441993024198,
+        "accuracy": 0.7,
+        "peak_gib": 8.555806159973145,
+        "calls": 2,
+        "visual_tokens": 972,
+        "generated_tokens": 42.15
+      },
+      {
+        "variant": "grpo_single",
+        "n": 40,
+        "mean_ms": 1120.3666000859812,
+        "p50_ms": 1121.873724507168,
+        "p95_ms": 1123.932171263732,
+        "accuracy": 0.75,
+        "peak_gib": 8.584761142730713,
+        "calls": 1,
+        "visual_tokens": 358,
+        "generated_tokens": 17
+      },
+      {
+        "variant": "grpo_active",
+        "n": 40,
+        "mean_ms": 2861.5445320261642,
+        "p50_ms": 2853.424523025751,
+        "p95_ms": 2925.5063319113106,
+        "accuracy": 0.7,
+        "peak_gib": 8.735955238342285,
+        "calls": 2,
+        "visual_tokens": 972,
+        "generated_tokens": 42.15
+      },
+      {
+        "variant": "lang_r8",
+        "n": 40,
+        "mean_ms": 1738.6620574980043,
+        "p50_ms": 1746.4322415180504,
+        "p95_ms": 1825.5124471383167,
+        "accuracy": 0.675,
+        "peak_gib": 8.561031341552734,
+        "calls": 2,
+        "visual_tokens": 972,
+        "generated_tokens": 42.05
+      }
+    ],
+    "frontier": [
+      {
+        "variant": "grpo_single",
+        "n": 40,
+        "mean_ms": 1120.3666000859812,
+        "p50_ms": 1121.873724507168,
+        "p95_ms": 1123.932171263732,
+        "accuracy": 0.75,
+        "peak_gib": 8.584761142730713,
+        "calls": 1,
+        "visual_tokens": 358,
+        "generated_tokens": 17
+      },
+      {
+        "variant": "highres",
+        "n": 40,
+        "mean_ms": 1816.8008245527744,
+        "p50_ms": 1792.3828549683094,
+        "p95_ms": 2250.944460858591,
+        "accuracy": 1.0,
+        "peak_gib": 8.59305191040039,
+        "calls": 1,
+        "visual_tokens": 981.6,
+        "generated_tokens": 50.925
+      }
+    ]
+  }
+}
