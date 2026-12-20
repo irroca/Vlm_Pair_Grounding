@@ -1,6 +1,6 @@
 # 研究生面试与答辩手册 · VLM 空间定位与主动观察
 
-[项目主页](../README.md) · [技术报告](REPORT.md) · [方法图](../figures/architecture.pdf) · [配对结果](../results/pairwise_comparisons.json) · [案例原文](../results/case_studies.json)
+[项目主页](../README.md) · [技术报告](REPORT.md) · [方法图](../figures/method_overview.png) · [配对结果](../results/pairwise_comparisons.json) · [案例原文](../results/case_studies.json)
 
 **开场用一个反例。** 叉子在碗的右边。给 SFT 模型一组水平镜像过的坐标，它能框准叉子，却照抄了错误的碗框，回答“左”。怎样判断问题出在定位、读图，还是从框到答案的推断？这就是 `diagnostic-heldout/14`。
 
@@ -46,7 +46,7 @@ I study whether a vision-language model’s spatial answers agree with its own b
 
 **3. 底座真的不会做空间题吗？为什么格式影响这么大？**
 
-早期 V1（提交 `255472c`）使用过 JSON 键和不同提示。V2 的 [输出协议](../src/vlm_grounding/data/trajectories.py) 要求可选的 `<reason>` 在前，再按 A、B 顺序输出 `<boxes>`，最后接 `<answer>`。角色颠倒可能通过语法检查，需靠定位评分识别。`diagnostic-heldout/14` 的底座在答案后补解释，直接判格式错。全套格式失败率从底座 74.2% 降至主动版 0.2%。不含坐标提示的 `diagnostic-heldout/clean` 上底座格式全错，镜像方向对称率为 0.0%。CV-Bench 3D 上底座总失败率 92.9%，其中 1,112 题格式错、3 题答案错。汇总数据没有单独统计 XML 标签顺序错误。[错误分解](../figures/errors.pdf)
+早期 V1（提交 `255472c`）使用过 JSON 键和不同提示。V2 的 [输出协议](../src/vlm_grounding/data/trajectories.py) 要求可选的 `<reason>` 在前，再按 A、B 顺序输出 `<boxes>`，最后接 `<answer>`。角色颠倒可能通过语法检查，需靠定位评分识别。`diagnostic-heldout/14` 的底座在答案后补解释，直接判格式错。全套格式失败率从底座 74.2% 降至主动版 0.2%。不含坐标提示的 `diagnostic-heldout/clean` 上底座格式全错，镜像方向对称率为 0.0%。CV-Bench 3D 上底座总失败率 92.9%，其中 1,112 题格式错、3 题答案错。汇总数据没有单独统计 XML 标签顺序错误。[错误统计](../results/eval_summary.json)
 
 **4. 为什么 V1 的裁剪方案需要改？**
 
@@ -62,7 +62,7 @@ I study whether a vision-language model’s spatial answers agree with its own b
 
 **7. 早期 zoom collapse 的原因怎么判断？**
 
-当多看一眼很少改变得分，固定成本会持续压低放大轨迹的相对回报。把整组动作都学成直接作答后，组内又很难比较放大的价值。这是对早期退化的机制解释。仓库留下的是配置演化和最终日志，缺少早期逐步曲线。V2.2 同时修改了示范、合成场景和奖励，无法拆出每项的因果贡献。[最终训练曲线](../figures/training.pdf)
+当多看一眼很少改变得分，固定成本会持续压低放大轨迹的相对回报。把整组动作都学成直接作答后，组内又很难比较放大的价值。这是对早期退化的机制解释。仓库留下的是配置演化和最终日志，缺少早期逐步曲线。V2.2 同时修改了示范、合成场景和奖励，无法拆出每项的因果贡献。[最终训练曲线](../figures/training_dynamics.png)
 
 **8. 拼图和反事实提示的比例分别用什么作分母？**
 
@@ -120,7 +120,7 @@ $$
 
 **19. 怎么证明策略没有退化成一律放大或者从不放大？**
 
-[主动版日志](../results/steps/grpo_active/steps.jsonl) 按连续、不重叠的 50 步分成十段，放大率均值范围为 57.9% 至 71.1%。[训练图](../figures/training.pdf) 画的是 25 步尾随均值。评测时，主动版在 `val/single` 的放大率为 0.0%，在 `val/pair`、V\*、HR-4K 和 HR-8K 上均为 100.0%。两种动作都保留了，但模型可能只靠题型路由。要验证难度感知，须在同一题型内控制物体尺度和干扰程度。
+[主动版日志](../results/steps/grpo_active/steps.jsonl) 按连续、不重叠的 50 步分成十段，放大率均值范围为 57.9% 至 71.1%。[训练图](../figures/training_dynamics.png) 画的是 25 步尾随均值。评测时，主动版在 `val/single` 的放大率为 0.0%，在 `val/pair`、V\*、HR-4K 和 HR-8K 上均为 100.0%。两种动作都保留了，但模型可能只靠题型路由。要验证难度感知，须在同一题型内控制物体尺度和干扰程度。
 
 **20. 单轮 RL 下降 7.35 个百分点，是定位变差了吗？**
 
@@ -128,7 +128,7 @@ $$
 
 **21. 反事实训练（counterfactual training）真的减轻了迎合（sycophancy）吗？**
 
-`swap` 交换提示里 A、B 的框，`mirror` 水平翻转提示框，图片对应的正确标签保持不变。在带镜像错误坐标的留出题上，SFT 和主动版的 `blind_follow` 分别为 31.2% 和 24.5%。这是“答案与错误提示相同”的比例。二选一时，独立犯错也会落入同一选项。还需要把同一视图的无提示、正确提示、错误提示放在一起分析，才能估计提示改变了哪些答案。[反事实诊断](../figures/diagnostics.pdf)
+`swap` 交换提示里 A、B 的框，`mirror` 水平翻转提示框，图片对应的正确标签保持不变。在带镜像错误坐标的留出题上，SFT 和主动版的 `blind_follow` 分别为 31.2% 和 24.5%。这是“答案与错误提示相同”的比例。二选一时，独立犯错也会落入同一选项。还需要把同一视图的无提示、正确提示、错误提示放在一起分析，才能估计提示改变了哪些答案。[核心结果图](../figures/core_results.png)
 
 **22. 举一个答对但解释不可靠的案例，再举一个失败案例。**
 
@@ -152,15 +152,15 @@ Depth 的二维捷径选底边更靠下的框，Distance 选像素中心更靠�
 
 **27. 直接提高分辨率是否更划算？**
 
-`highres` 是未微调底座，单图上限为 1,024 个视觉 token。[处理器](../src/vlm_grounding/models/qwen3vl.py) 的像素预算上限为 `1024 × 32² = 1,048,576`。完整 V\* 上它比主动版得分高，完整 HR-4K 和 HR-8K 上点估计更低，这三个配对差的区间都跨零。`vstar/46` 中 SFT 和主动版请求完全相同的区域，前者把白帽答成蓝色，后者答对。该例反映相同观察下的作答差异。[高分辨率对照](../figures/benchmarks.pdf) · [案例](../results/case_studies.json)
+`highres` 是未微调底座，单图上限为 1,024 个视觉 token。[处理器](../src/vlm_grounding/models/qwen3vl.py) 的像素预算上限为 `1024 × 32² = 1,048,576`。完整 V\* 上它比主动版得分高，完整 HR-4K 和 HR-8K 上点估计更低，这三个配对差的区间都跨零。`vstar/46` 中 SFT 和主动版请求完全相同的区域，前者把白帽答成蓝色，后者答对。该例反映相同观察下的作答差异。[核心结果图](../figures/core_results.png) · [案例](../results/case_studies.json)
 
 **28. 调用次数一样，为什么主动版更慢？**
 
-[评测入口](../src/vlm_grounding/eval/suite.py) 调用 [`load`](../src/vlm_grounding/models/qwen3vl.py) 时已合并 SFT，还保留单独的 RL 适配器。标准计时子集中，主动版和 SFT 平均都调用 1.67 次，视觉 token 一样，生成 token 均值略有不同。未合并的 LoRA 带来额外计算，是优先排查项。部署时在合并 SFT 后再对 RL 执行 `merge_and_unload()`，先比较输出及精度，再固定样本、预热和硬件复测。当前没有合并后的实测速率。[延迟图](../figures/pareto.pdf)
+[评测入口](../src/vlm_grounding/eval/suite.py) 调用 [`load`](../src/vlm_grounding/models/qwen3vl.py) 时已合并 SFT，还保留单独的 RL 适配器。标准计时子集中，主动版和 SFT 平均都调用 1.67 次，视觉 token 一样，生成 token 均值略有不同。未合并的 LoRA 带来额外计算，是优先排查项。部署时在合并 SFT 后再对 RL 执行 `merge_and_unload()`，先比较输出及精度，再固定样本、预热和硬件复测。当前没有合并后的实测速率。[延迟原始数据](../results/latency.json)
 
 **29. 面试官问用了几张卡、多少显存，怎么答才准确？**
 
-[复现命令](post-training.md) 面向 4×L40。[SFT](../results/steps/sft/steps.jsonl) 和 [主动 GRPO](../results/steps/grpo_active/steps.jsonl) 最后一条日志的累计训练时间分别约为 1,188 秒和 7,811 秒，跨进程取最大值的单卡峰值分配显存分别为 11.19 GiB 和 11.12 GiB。计时从训练器完成初始化后开始。日志没有记录 GPU 型号或进程总数，不能据此换算实测 GPU 小时。[遥测实现](../src/vlm_grounding/train/common.py)
+[复现命令](../README.md#快速复现) 面向 4×L40。[SFT](../results/steps/sft/steps.jsonl) 和 [主动 GRPO](../results/steps/grpo_active/steps.jsonl) 最后一条日志的累计训练时间分别约为 1,188 秒和 7,811 秒，跨进程取最大值的单卡峰值分配显存分别为 11.19 GiB 和 11.12 GiB。计时从训练器完成初始化后开始。日志没有记录 GPU 型号或进程总数，不能据此换算实测 GPU 小时。[遥测实现](../src/vlm_grounding/train/common.py)
 
 **30. 如果只能再做一个实验，你会怎么区分多轮计算和视觉增益？**
 
