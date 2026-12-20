@@ -140,10 +140,10 @@ This [profiling example](scripts/benchmark_latency.py) limits each manifest befo
 
 | Location | Contents |
 | --- | --- |
-| `feat/vlm-post-training-v2` | V2.2 research branch, with [configs](configs/), [entry points](scripts/) and the [Python package](src/vlm_grounding/) |
+| `main` · `feat/vlm-post-training-v2` | V2.2 release and research history, with [configs](configs/), [entry points](scripts/) and the [Python package](src/vlm_grounding/) |
 | [Data](src/vlm_grounding/data/) · [geometry](src/vlm_grounding/geometry.py) · [controller](src/vlm_grounding/inference/active_zoom.py) | Split construction, prompts, crop coordinates and batching |
 | [Training](src/vlm_grounding/train/) · [evaluation](src/vlm_grounding/eval/) · [plots](src/vlm_grounding/viz/) · [tests](tests/) | Objectives, replay, bootstrap, timing and verification |
 | [Results](results/) · [figures](figures/) · [case transcripts](results/case_studies.json) | Saved measurements and selected examples. V2 weights and full per-question runs require separate storage or regeneration. |
-| `main` at `255472c` · [legacy/](legacy/README.md) | Original V1 snapshot and curated historical archive. V1 used different prompts and scoring. |
+| Commit `255472c` · [legacy/](legacy/README.md) | Original V1 snapshot and curated historical archive. V1 used different prompts and scoring. |
 
 For the complete V1 tree, extract `git archive 255472c` into a separate directory and run `python -B standalone/verify.py --files-only` there. The [four-stage retrospective](legacy/stage4/README.md) explains why box quality, answer consistency and extra calls are tracked separately.
