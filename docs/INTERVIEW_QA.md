@@ -46,11 +46,11 @@ I study whether a vision-language model’s spatial answers agree with its own b
 
 **3. 底座真的不会做空间题吗？为什么格式影响这么大？**
 
-[V1](../legacy/README.md) 使用过 JSON 键和不同提示。V2 的 [输出协议](../src/vlm_grounding/data/trajectories.py) 要求可选的 `<reason>` 在前，再按 A、B 顺序输出 `<boxes>`，最后接 `<answer>`。角色颠倒可能通过语法检查，需靠定位评分识别。`diagnostic-heldout/14` 的底座在答案后补解释，直接判格式错。全套格式失败率从底座 74.2% 降至主动版 0.2%。不含坐标提示的 `diagnostic-heldout/clean` 上底座格式全错，镜像方向对称率为 0.0%。CV-Bench 3D 上底座总失败率 92.9%，其中 1,112 题格式错、3 题答案错。汇总数据没有单独统计 XML 标签顺序错误。[错误分解](../figures/errors.pdf)
+早期 V1（提交 `255472c`）使用过 JSON 键和不同提示。V2 的 [输出协议](../src/vlm_grounding/data/trajectories.py) 要求可选的 `<reason>` 在前，再按 A、B 顺序输出 `<boxes>`，最后接 `<answer>`。角色颠倒可能通过语法检查，需靠定位评分识别。`diagnostic-heldout/14` 的底座在答案后补解释，直接判格式错。全套格式失败率从底座 74.2% 降至主动版 0.2%。不含坐标提示的 `diagnostic-heldout/clean` 上底座格式全错，镜像方向对称率为 0.0%。CV-Bench 3D 上底座总失败率 92.9%，其中 1,112 题格式错、3 题答案错。汇总数据没有单独统计 XML 标签顺序错误。[错误分解](../figures/errors.pdf)
 
 **4. 为什么 V1 的裁剪方案需要改？**
 
-[V1 Stage 4](../legacy/stage4/README.md) 把局部图强制缩成正方形，回映坐标后取整，再和原框融合。球棒与手套的案例里，球棒框变窄，方向仍对，联合指标却从成功变成失败。这个反例说明二次观察可能误伤，单独归因给取整还缺消融。V2 保留宽高比，用真实像素窗口描述裁剪范围。窗口横向为 `[L,R)`、图宽为 `W` 时，局部归一化坐标 `u` 映回全图为 `(1000L + u(R−L)) / W`。第二轮直接输出全图框，无需重复变换。[裁剪与回映](../src/vlm_grounding/geometry.py)
+早期 V1 Stage 4（提交 `255472c`）把局部图强制缩成正方形，回映坐标后取整，再和原框融合。球棒与手套的案例里，球棒框变窄，方向仍对，联合指标却从成功变成失败。这个反例说明二次观察可能误伤，单独归因给取整还缺消融。V2 保留宽高比，用真实像素窗口描述裁剪范围。窗口横向为 `[L,R)`、图宽为 `W` 时，局部归一化坐标 `u` 映回全图为 `(1000L + u(R−L)) / W`。第二轮直接输出全图框，无需重复变换。[裁剪与回映](../src/vlm_grounding/geometry.py)
 
 **5. 双路径监督（bimodal SFT）如何路由？推理时会用真值框吗？**
 

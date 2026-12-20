@@ -1,9 +1,0 @@
-{
-  "name": "clean-s42",
-  "seconds": 385.51024474482983,
-  "batch": 16,
-  "records": 2048,
-  "peak_allocated_gib": 9.355072021484375,
-  "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392",
-  "adapter_sha": "3d074497473c754b99b0f620ab7c665123f1614c926299b2605d6b2d537de450"
-}

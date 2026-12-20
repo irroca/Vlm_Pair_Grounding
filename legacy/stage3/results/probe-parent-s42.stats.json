@@ -1,9 +1,0 @@
-{
-  "name": "parent-s42",
-  "seconds": 441.6865579970181,
-  "batch": 16,
-  "records": 2048,
-  "peak_allocated_gib": 9.355072021484375,
-  "source_sha": "c8c0e70ce33230324d5814c734846514ebf12c2a918b37db0f956ef12d961392",
-  "adapter_sha": "0c6d318920be638390cecd938d54c57fd55d3ae299231e990e4797e8487754b4"
-}

@@ -1,9 +1,0 @@
-{
-  "name": "grpo-s123",
-  "seconds": 354.7385263987817,
-  "batch": 16,
-  "records": 2048,
-  "peak_allocated_gib": 9.355072021484375,
-  "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13",
-  "adapter_sha": "6990fe97c35c326ca5fbb1ebb4385e29bc23f695a9b7af1c8b5eeffa22d82017"
-}

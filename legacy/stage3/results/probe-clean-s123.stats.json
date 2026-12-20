@@ -1,9 +1,0 @@
-{
-  "name": "clean-s123",
-  "seconds": 430.3851581811905,
-  "batch": 16,
-  "records": 2048,
-  "peak_allocated_gib": 9.355072021484375,
-  "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13",
-  "adapter_sha": "4293f0b0ee99a9a5302fa1fe724b6f14655afd8d376d1b0db900e15d6e51ccde"
-}

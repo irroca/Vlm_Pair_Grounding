@@ -1,9 +1,0 @@
-{
-  "name": "mixed-s123",
-  "seconds": 439.09000470116735,
-  "batch": 16,
-  "records": 2048,
-  "peak_allocated_gib": 9.355072021484375,
-  "source_sha": "1cfbbafe777f8ef5a3893065ec15f2a4142dac3668ac081b1d9906ba26e7ce13",
-  "adapter_sha": "070fd3fa662914d0f51128ae8c152ca3283941648b05d1bdbcbfc006168c9fa1"
-}
